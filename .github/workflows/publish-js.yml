@@ -1,0 +1,62 @@
+name: publish-js
+
+# Release: merge dev into prod, then push a tag `privacy-js-v<version>` on prod matching
+# packages/privacy-js/package.json to publish
+# @dili-group/privacy to GitHub Packages. Install/test/build run without write access; only the
+# publish job, which runs no third-party code, gets `packages: write`.
+on:
+  push:
+    tags: ["privacy-js-v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Tagged commit is on prod
+        run: git merge-base --is-ancestor "$GITHUB_SHA" origin/prod || { echo 'release tags must point at a commit on prod'; exit 1; }
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - name: Tag matches package version
+        run: |
+          v=$(node -p "require('./packages/privacy-js/package.json').version")
+          test "privacy-js-v$v" = "$GITHUB_REF_NAME" || { echo "tag $GITHUB_REF_NAME != privacy-js-v$v"; exit 1; }
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      - run: pnpm test
+      - run: pnpm build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: privacy-js
+          path: |
+            packages/privacy-js/package.json
+            packages/privacy-js/dist
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: privacy-js
+          path: privacy-js
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: https://npm.pkg.github.com
+          scope: "@dili-group"
+      - run: npm publish --ignore-scripts
+        working-directory: privacy-js
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
