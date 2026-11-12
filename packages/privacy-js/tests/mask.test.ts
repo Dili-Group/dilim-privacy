@@ -102,6 +102,12 @@ describe("maskForAI — text that already contains tokens (masked history)", () 
     expect(r.tokens).toEqual({ "[TÊN_2]": "Hoà", "[SĐT_4]": "0987654321" });
     expect(unmask("[TÊN_1] và [TÊN_2]", r.tokens)).toBe("[TÊN_1] và Hoà");
   });
+
+  it("ignores absurd token numbers for numbering, so new tokens always round-trip", () => {
+    const r = maskForAI("[SĐT_99999999999999999999999] và 0912345678");
+    expect(r.text).toBe("[SĐT_99999999999999999999999] và [SĐT_1]");
+    expect(unmask(r.text, r.tokens)).toBe("[SĐT_99999999999999999999999] và 0912345678");
+  });
 });
 
 describe("maskForAI — fixed-shape PII", () => {
@@ -119,6 +125,12 @@ describe("maskForAI — fixed-shape PII", () => {
   it("leaves hotlines, prices and dosages alone", () => {
     const t = "Gọi 1800.6523, CoQ10 100mg giá 450.000đ, uống 1-2 viên/ngày";
     expect(maskForAI(t)).toEqual({ text: t, tokens: {}, redactions: 0, kinds: [] });
+  });
+
+  it("rejects malformed known values from untyped callers", () => {
+    const bad = (known: unknown) => () => maskForAI("x", { known: known as never });
+    expect(bad([{ kind: "phone", value: "0912345678" }])).toThrow(TypeError);
+    expect(bad([{ kind: "name", value: 42 }])).toThrow(TypeError);
   });
 
   it("is fail-closed on non-string input", () => {

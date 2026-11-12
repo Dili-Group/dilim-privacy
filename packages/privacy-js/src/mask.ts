@@ -87,10 +87,13 @@ export function maskForAI(text: unknown, options: MaskOptions = {}): MaskResult 
   const blocked: { from: number; to: number }[] = [];
 
   // Tokens already present (masked history): never matched into, numbering continues after them.
+  // Numbers longer than 6 digits are blocked but don't move the counter: no real prompt holds a million
+  // tokens, and following "[SĐT_99999999999999999999999]" would produce "[SĐT_1e+23]", which unmask can't match.
   const counters = new Map<string, number>();
   for (const m of view.text.matchAll(TOKEN_RE)) {
     const label = m[1] as string;
-    counters.set(label, Math.max(counters.get(label) ?? 0, Number(m[2])));
+    const digits = m[2] as string;
+    if (digits.length <= 6) counters.set(label, Math.max(counters.get(label) ?? 0, Number(digits)));
     blocked.push({ from: m.index, to: m.index + m[0].length });
   }
 
@@ -108,6 +111,13 @@ export function maskForAI(text: unknown, options: MaskOptions = {}): MaskResult 
   const seen = new Set<string>();
   const known = (options.known ?? [])
     .map((k) => {
+      // Runtime check for untyped (plain JS) callers: a bad entry must fail loudly, not silently skip masking.
+      if (!["name", "address", "other"].includes(k.kind)) {
+        throw new TypeError(`maskForAI() known kind must be name | address | other, got '${String(k.kind)}'.`);
+      }
+      if (k.value !== null && k.value !== undefined && typeof k.value !== "string") {
+        throw new TypeError(`maskForAI() known value must be a string or null, got '${typeof k.value}'.`);
+      }
       const value = (k.value ?? "").trim();
       return { kind: k.kind, value, parts: fold(value).split(/[^\p{L}\p{N}]+/u).filter((p) => p !== "") };
     })
