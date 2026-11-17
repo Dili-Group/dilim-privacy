@@ -15,17 +15,31 @@ Nghị định 356/2025/NĐ-CP, sanctions in Nghị định 330/2026/NĐ-CP). Tr
 
 ### Install
 
-The package lives on GitHub Packages (private to the `Dili-Group` org). In the consuming repo:
+The package lives on GitHub Packages (private to the `Dili-Group` org). The scope line goes in the
+consuming repo; the token line goes in a **user-level** npmrc, because pnpm 11 does not expand
+environment variables in credentials from a committed project `.npmrc` (it warns "Ignored project-level
+auth setting" and sends no token, so the install 404s):
 
 ```ini
-# .npmrc
+# <repo>/.npmrc (committed)
 @dili-group:registry=https://npm.pkg.github.com
+
+# ~/.npmrc (user-level, never committed)
 //npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}
 ```
 
 `NODE_AUTH_TOKEN` is a GitHub token with `read:packages` (locally: `gh auth refresh -s read:packages`
-then `export NODE_AUTH_TOKEN=$(gh auth token)`; in CI / Docker builds: a secret). Then
-`pnpm add @dili-group/privacy`. ESM and CommonJS builds are both shipped; zero runtime dependencies.
+then `export NODE_AUTH_TOKEN=$(gh auth token)`). Then `pnpm add @dili-group/privacy`. ESM and CommonJS
+builds are both shipped; zero runtime dependencies.
+
+- **CI:** `actions/setup-node` with `registry-url: https://npm.pkg.github.com` and `scope: '@dili-group'`
+  writes the user-level line; set `NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}` on the install step and
+  `permissions: packages: read`. The package's *Manage Actions access* must list the repo.
+- **Docker:** pass the token as a BuildKit secret and write a throwaway user npmrc inside the install step,
+  e.g. `RUN --mount=type=secret,id=npm_token NODE_AUTH_TOKEN="$(cat /run/secrets/npm_token)"
+  NPM_CONFIG_USERCONFIG=/tmp/npmrc sh -c 'echo "//npm.pkg.github.com/:_authToken=\${NODE_AUTH_TOKEN}" >
+  /tmp/npmrc && pnpm install --frozen-lockfile'`, built with `--secret id=npm_token,env=NODE_AUTH_TOKEN`.
+  Never put the token in an `ARG`, `ENV` or image layer.
 
 ### Mask before every AI call
 
