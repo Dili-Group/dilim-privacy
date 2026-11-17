@@ -2,3 +2,6 @@ node_modules/
 dist/
 coverage/
 *.tgz
+
+# Personal per-machine agent instructions
+CLAUDE.local.md

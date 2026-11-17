@@ -7,7 +7,8 @@ Nghị định 356/2025/NĐ-CP, sanctions in Nghị định 330/2026/NĐ-CP). Tr
 | Path | What | Status |
 |---|---|---|
 | `packages/privacy-js` | `@dili-group/privacy`: PII masking before AI calls, phone normalisation, data classes | v0.1.0 |
-| `packages/privacy-py` | Python port for dilim-linh-ai-os, same test vectors | planned (#1) |
+| `packages/privacy-py` | `dilim-privacy` (Python ≥ 3.12): same API in snake_case, for dilim-linh-ai-os | v0.1.0 |
+| `spec/` | `test-vectors.json` generated from the JS build; every port must match it byte for byte | |
 | `apps/service` | Consent ledger + data-subject requests (export/erase) across apps | planned (#2) |
 
 ## `@dili-group/privacy`
@@ -72,7 +73,12 @@ still personal data when linked back, so consent and the cross-border transfer a
 ```bash
 pnpm install
 pnpm typecheck && pnpm test && pnpm build
+node spec/generate-vectors.mjs          # after any JS behaviour change; commit the diff
+cd packages/privacy-py && uv sync && uv run pytest -q
 ```
+
+The JS package is the reference. Change behaviour there first, regenerate the vectors, then make the
+Python port match them (CI fails if the vectors are stale or the port diverges).
 
 ## Release
 
@@ -82,3 +88,5 @@ Work happens on `dev`; `prod` only receives releases.
 2. Merge `dev` into `prod`.
 3. Tag the `prod` commit `privacy-js-v<version>` and push the tag. `.github/workflows/publish-js.yml` checks the
    tag is on `prod` and matches the version, runs the gate and publishes with the workflow's `GITHUB_TOKEN`.
+4. Python: bump `version` in `packages/privacy-py/pyproject.toml` in the same release and tag the same `prod`
+   commit `privacy-py-v<version>`. Consumers install from that git tag (no package registry).
