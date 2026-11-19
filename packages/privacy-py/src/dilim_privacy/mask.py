@@ -9,7 +9,9 @@
 #      diacritics removed, đ→d. Names and addresses have no fixed shape, but the app sending the prompt knows
 #      exactly which ones are in it; folding makes "Hoà"/"Hòa"/"Hoa", "NGUYỄN-VĂN-AN" and unaccented spellings
 #      all match. Over-matching here only hides more, which is the safe direction.
-#   3. All spans are rendered at once onto the ORIGINAL text, so a later match can never land inside an
+#   3. Opt-in (`detect`): heuristic names and addresses in free text (detect.py), only where passes 1–2 left
+#      nothing. Off by default, so existing callers get byte-identical output.
+#   4. All spans are rendered at once onto the ORIGINAL text, so a later match can never land inside an
 #      inserted token, and everything outside the spans stays byte-identical.
 #
 # Each distinct value gets a numbered token ("[TÊN_1]", "[SĐT_2]"); the same value always gets the same token,
@@ -28,6 +30,7 @@ from typing import Literal, get_args
 
 import regex
 
+from .detect import DetectOptions, detect_spans
 from .phone import normalize_phone
 from .pii_types import PiiKind
 from .redact import redact_core
@@ -77,7 +80,7 @@ _PART_SPLIT = regex.compile(r"[^\p{L}\p{N}]+")
 _MARKS = regex.compile(r"\p{M}")
 _NON_DIGIT = regex.compile(r"[^0-9]")
 # JS `String.prototype.trim` set (WhiteSpace + LineTerminator); Python's `str.strip()` set differs.
-_JS_TRIM = (
+JS_TRIM = (
     "\t\n\x0b\x0c\r \xa0            "
     "    　﻿"
 )
@@ -132,10 +135,33 @@ def _read_known(known: Iterable[KnownValue | Mapping[str, object]] | None) -> li
     return out
 
 
-def mask_for_ai(text: object, known: Iterable[KnownValue | Mapping[str, object]] | None = None) -> MaskResult:
+def _read_detect(detect: Mapping[str, object] | None) -> DetectOptions:
+    """Runtime check: a typo like `detect={"name": True}` must fail loudly, not mask nothing."""
+    if detect is None:
+        return {}
+    if not isinstance(detect, Mapping):
+        raise TypeError(f"mask_for_ai() detect must be a mapping, got '{type(detect).__name__}'.")
+    out: DetectOptions = {}
+    for key, value in detect.items():
+        if key not in ("names", "addresses") or (value is not None and not isinstance(value, bool)):
+            raise TypeError(f"mask_for_ai() detect accepts names / addresses booleans, got {key!r}.")
+        if value is not None:
+            if key == "names":
+                out["names"] = value
+            else:
+                out["addresses"] = value
+    return out
+
+
+def mask_for_ai(
+    text: object,
+    known: Iterable[KnownValue | Mapping[str, object]] | None = None,
+    detect: DetectOptions | Mapping[str, object] | None = None,
+) -> MaskResult:
     if not isinstance(text, str):
         raise TypeError(f"mask_for_ai() expects a string, got '{type(text).__name__}'.")
     known_values = _read_known(known)
+    detect_options = _read_detect(detect)
 
     view = extraction_view(text)
     spans: list[_Span] = []
@@ -165,8 +191,8 @@ def mask_for_ai(text: object, known: Iterable[KnownValue | Mapping[str, object]]
     seen: set[str] = set()
     candidates: list[_Known] = []
     for kind, raw in known_values:
-        value = raw.strip(_JS_TRIM)
-        parts = [p for p in _PART_SPLIT.split(_fold(value)) if p != ""]
+        value = raw.strip(JS_TRIM)
+        parts = _fold_parts(value)
         key = " ".join(parts)
         if len(key.replace(" ", "")) < 2 or key in seen:
             continue
@@ -184,6 +210,13 @@ def mask_for_ai(text: object, known: Iterable[KnownValue | Mapping[str, object]]
                 continue
             spans.append(_Span(frm, to, c.kind, " ".join(c.parts), c.value))
             blocked.append((frm, to))
+
+    # Pass 3 — detected names/addresses, never over anything already masked. Keyed like known values, so a
+    # detected "Nguyen Van An" and a known "Nguyễn Văn An" share one token.
+    if detect_options.get("names") is True or detect_options.get("addresses") is True:
+        for d in detect_spans(view.text, blocked, detect_options):
+            original = view.text[d.frm:d.to]
+            spans.append(_Span(d.frm, d.to, d.kind, " ".join(_fold_parts(original)), original))
 
     # Render left to right onto the ORIGINAL text; tokens are numbered in order of appearance.
     spans.sort(key=lambda s: s.frm)
@@ -220,6 +253,11 @@ def unmask(text: str, tokens: Mapping[str, str]) -> str:
 
 def _overlaps(ranges: list[tuple[int, int]], frm: int, to: int) -> bool:
     return any(frm < r_to and r_from < to for r_from, r_to in ranges)
+
+
+def _fold_parts(value: str) -> list[str]:
+    """Folded words of a value: the identity of a known or detected name/address."""
+    return [p for p in _PART_SPLIT.split(_fold(value)) if p != ""]
 
 
 @lru_cache(maxsize=4096)
