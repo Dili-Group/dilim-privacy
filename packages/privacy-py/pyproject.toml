@@ -1,6 +1,6 @@
 [project]
 name = "dilim-privacy"
-version = "0.1.0"
+version = "0.2.0"
 description = "PII masking before AI calls, phone normalisation and data classes shared by DiLiM apps (Python port of @dili-group/privacy)"
 readme = "README.md"
 requires-python = ">=3.12"
