@@ -18,9 +18,9 @@
   (Điều 61.2).
 - Yêu cầu xóa của chủ thể: phản hồi trong 02 ngày làm việc, hoàn thành trong 20 ngày (30 ngày nếu cần bên xử
   lý), gia hạn một lần tối đa 20 ngày (NĐ 356 Điều 5.4) — độc lập với bảng này.
-- Giá trị `PRIVACY_DSAR_DUE_DAYS` (spec §6, một hạn cho mọi loại yêu cầu): đề xuất **10** — hạn ngắn nhất
-  (xem/sửa/cung cấp, NĐ 356 Điều 5.3), để không yêu cầu nào trễ; nếu service tách hạn theo loại thì dùng
-  10 / 15 / 20 ngày (Điều 5.2–5.4).
+- Hạn DSAR trong service (spec §6) tách theo loại, tính theo ngày lịch: `PRIVACY_DSAR_DUE_DAYS_LOOKUP` = **10**,
+  `PRIVACY_DSAR_DUE_DAYS_EXPORT` = **10** (xem/cung cấp, NĐ 356 Điều 5.3), `PRIVACY_DSAR_DUE_DAYS_ERASE` = **20**
+  (Điều 5.4). Service chưa có loại yêu cầu sửa (Điều 5.2, 15 ngày).
 
 **Mọi thời hạn dưới đây là ĐỀ XUẤT.** Căn cứ ngoài Luật BVDLCN và Luật Kế toán (lao động, BHXH, thuế, bảo vệ
 người tiêu dùng, thời hiệu khởi kiện) **chưa đối chiếu văn bản** ⇒ `[CẦN LUẬT SƯ XÁC NHẬN]`.
