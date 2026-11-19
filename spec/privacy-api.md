@@ -50,6 +50,11 @@ service keeps the list). Headers:
   a header is missing → **401** `{"error":"PRIVACY_AUTH"}`. Same body for every auth failure.
 - Helpers: `signPrivacyRequest()` / `verifyPrivacyRequest()` (JS) and `sign_privacy_request()` /
   `verify_privacy_request()` (Python).
+- **Replay:** the signature alone does not stop a captured request from being replayed inside the 300 s
+  window. The **service** rejects a signature it has already accepted (401 `PRIVACY_AUTH`): it stores the
+  SHA-256 of each accepted signature for 600 s. That matters for consent, where a replayed `grant` could undo a
+  later `withdraw`; the check is additionally ordered by `occurred_at`, not arrival time. App endpoints need no
+  replay store: lookup/export are read-only over TLS and erase is idempotent (§4).
 
 ## 4. App endpoints (each app implements)
 
@@ -173,11 +178,15 @@ pipeline (fixed-shape PII → known values → detected names/addresses). Detect
 
 - **Names:** 2–4 capitalised Vietnamese syllables whose first syllable is a common Vietnamese family name, or
   1–3 capitalised syllables right after a form of address (`anh`, `chị`, `em`, `cô`, `chú`, `bác`, `ông`,
-  `bà`, `bạn`, `khách`, `bác sĩ`, `dược sĩ`…). Province/city names and a small allow-list (product and brand
+  `bà`, `bạn`, `khách`, `bác sĩ`, `dược sĩ`…) — 4 when the first of them is a family name. A run of 5+
+  capitalised words is a heading, never a name. Province/city names and a small allow-list (product and brand
   names) are never masked.
-- **Addresses:** a run that starts at an address anchor (house number, `số`, `đường`, `phố`, `ngõ`, `ngách`,
-  `hẻm`, `kiệt`, `thôn`, `xóm`, `ấp`, `tổ`, `khu phố`, `phường`, `xã`, `thị trấn`, `quận`, `huyện`, `thị xã`,
-  `tỉnh`, `TP`, `thành phố`, `P.`, `Q.`) and needs a number or at least two anchors, up to sentence punctuation
-  or a newline. A province name on its own is not an address.
+- **Addresses:** a run that starts at an address anchor (house number, `đường`, `phố`, `ngõ`, `ngách`, `hẻm`,
+  `kiệt`, `thôn`, `xóm`, `ấp`, `tổ`, `khu phố`, `phường`, `xã`, `thị trấn`, `quận`, `huyện`, `thị xã`,
+  `quốc lộ`, `tỉnh lộ`, `đại lộ`, `P.`, `Q.`…) up to sentence punctuation or a newline. It is masked only
+  with an anchor + a number + a capitalised word, or two street-level anchors, or a house number + two
+  capitalised words. `số`, `tỉnh`, `thành phố`, `TP` never count alone, so `quận 1`, `tổ 2`, `đường 30` or a
+  bare province name are left as they are (decided 2026-11-19: fewer false positives in health Q&A, recall
+  measured in the test suite).
 - Off by default (`detect` absent) so existing callers keep byte-identical output. Over-masking is the safe
   direction, but each heuristic is measured on a synthetic corpus (precision/recall in the test suite).
