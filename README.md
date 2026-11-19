@@ -6,9 +6,9 @@ Nghị định 356/2025/NĐ-CP, sanctions in Nghị định 330/2026/NĐ-CP). Tr
 
 | Path | What | Status |
 |---|---|---|
-| `packages/privacy-js` | `@dili-group/privacy`: PII masking before AI calls, phone normalisation, data classes | v0.1.0 |
-| `packages/privacy-py` | `dilim-privacy` (Python ≥ 3.12): same API in snake_case, for dilim-linh-ai-os | v0.1.0 |
-| `spec/` | `test-vectors.json` generated from the JS build; every port must match it byte for byte | |
+| `packages/privacy-js` | `@dili-group/privacy`: PII masking before AI calls (incl. opt-in free-text detection), request signing, consent client, privacy API types, phone normalisation, data classes | v0.2.0 |
+| `packages/privacy-py` | `dilim-privacy` (Python ≥ 3.12): same API in snake_case, for dilim-linh-ai-os | v0.2.0 |
+| `spec/` | `privacy-api.md` (the contract between apps and the privacy service); `test-vectors.json` generated from the JS build, every port must match it byte for byte; `detect-corpus.json` (synthetic corpus for detection) | |
 | `apps/service` | Consent ledger + data-subject requests (export/erase) across apps | planned (#2) |
 
 ## `@dili-group/privacy`
@@ -74,6 +74,83 @@ return unmask(answer, masked.tokens);
 Masking reduces exposure; it does not make the data anonymous. Free text such as health complaints is
 still personal data when linked back, so consent and the cross-border transfer assessment are still needed.
 
+### Detect names and addresses nobody passed in (opt-in)
+
+```ts
+const masked = maskForAI(chatMessage, { known, detect: { names: true, addresses: true } });
+// "Dạ chị Lan ơi, giao về số 12 ngõ 34 phố Huế nhé" ⇒ "Dạ chị [TÊN_1] ơi, giao về [ĐỊA_CHỈ_1] nhé"
+```
+
+A heuristic third pass (spec §8) after fixed-shape PII and known values; it never touches anything those
+passes masked and uses the same tokens, so `unmask` works unchanged. A detected value shares the token of the same
+known value however it is spelled. Without `detect` the output is byte-identical to 0.1.
+
+- **Names:** 1–3 capitalised syllables right after a form of address (`anh`, `chị`, `bác sĩ`, `khách hàng`…; 4
+  when the first is a family name), or 2–4 capitalised syllables starting with one of ~100 common family names.
+  Unaccented text ("Nguyen Van An", "chi Lan") is covered. Province/city names (the 34 post-2025 units, former
+  provinces, big cities), countries, herbal products named like a person (Hà Thủ Ô, Đinh Lăng…) and a few brands
+  are never names; neither is a capitalised run right after a street anchor ("đường Nguyễn Huệ") or a run of 5+
+  capitalised words (a title-case heading).
+- **Addresses:** a run from an anchor (`số`, `đường`, `ngõ`, `hẻm`, `ấp`, `phường`, `quận`, `P.`, `Q.`, `TP`…) or a
+  house number (`12`, `45/7`, `12A`) over numbers, capitalised words and anchors, up to a lowercase word,
+  sentence punctuation or a newline. It counts only with an anchor + a number + a capitalised word, two
+  street-level anchors (`ấp …, xã …`), or a house number + two capitalised words. A province alone, `tỉnh …`,
+  `thành phố …`, `quận 1` or `số 3 hộp` is not an address; dates, times and prices are not house numbers.
+- **Measured** on `spec/detect-corpus.json` (183 synthetic cases, invented people and house numbers; numbers
+  printed by `pnpm test`): recall 1.00 on names after a form of address (56), 0.96 on names starting with a
+  family name (24), 0.95 on numbered addresses (38), 1.00 on two-anchor addresses (6); precision 0.93 over 130
+  detected spans. The corpus doubled as the development set, so expect lower numbers on real traffic.
+- **Misses (by design):** names in lowercase or ALL CAPS, a lone given name with no form of address ("Thanh Hương
+  đặt hàng"), a name equal to a place ("chị Huế"), landmarks ("gần chợ Bến Thành"), addresses with neither a
+  number nor two anchors, lowercase unaccented addresses ("12 le loi"). **Over-masks:** street and landmark names
+  standing alone ("Lê Lợi", "Hồ Gươm"), public figures, short title-case product lines. Over-masking only hides
+  more; still pass `known` values whenever the app has them.
+- Linear time: one word split, then bounded look-ahead per word (100 KB adversarial inputs in the tests).
+
+### Sign every app ⇄ privacy-service call
+
+```ts
+import { signPrivacyRequest, verifyPrivacyRequest } from "@dili-group/privacy";
+
+// Sender: sign the exact bytes you send.
+const body = JSON.stringify(payload);
+const headers = signPrivacyRequest({ secret: env.PRIVACY_APP_SECRET, app: "crm", method: "POST", path: "/v1/consents", body });
+
+// Receiver: verify the raw body BEFORE parsing JSON; any failure ⇒ 401 {"error":"PRIVACY_AUTH"}.
+const v = verifyPrivacyRequest({ secret: env.PRIVACY_APP_SECRET, method: req.method, path: req.path, rawBody, headers: req.headers });
+if (!v.ok) return res.status(401).json({ error: "PRIVACY_AUTH" }); // log v.reason, never the body
+```
+
+HMAC-SHA256 over `v1:<timestamp>:<METHOD>:<path>:<sha256(body)>` (spec §3), headers `X-DiLiM-Privacy-App` /
+`-Timestamp` / `-Signature` (exported as `PRIVACY_*_HEADER`), ±300 s clock skew, constant-time compare. The query
+string is ignored on both sides. `secret` may be a lookup `(app) => secret | undefined` for the service, which holds
+one secret per app. `headers` takes Node's `req.headers` (any case) or a fetch `Headers`. Uses `node:crypto`: server
+code only (it would never hold a secret in a browser anyway).
+
+### Consent client
+
+```ts
+import { createConsentClient, PrivacyServiceUnavailableError } from "@dili-group/privacy";
+
+const consent = createConsentClient({ baseUrl: env.PRIVACY_SERVICE_URL, app: "crm", secret: env.PRIVACY_APP_SECRET });
+await consent.record({ subject: { phone }, purpose: "marketing", action: "grant", source: "web-form",
+  notice_version: "2026-11-19", occurred_at: new Date().toISOString() });
+
+let allowed = false;
+try {
+  allowed = (await consent.check({ phone }, ["marketing"])).results.marketing?.granted === true;
+} catch (err) {
+  // Fail CLOSED when PRIVACY_CONSENT_ENFORCED is on: skip the message, keep serving the rest.
+  if (!(err instanceof PrivacyServiceUnavailableError)) throw err;
+}
+```
+
+`record()` → `{ id }`, `check()` → `{ results: { [purpose]: { granted, notice_version?, at? } } }` (spec §5).
+Phones are normalised (`normalizePhone`) and emails NFKC/trimmed/lowercased before sending; an invalid phone or an
+unknown purpose throws `TypeError` before any request. Network errors, timeouts (`timeoutMs`, default 5000), 5xx and
+malformed answers throw `PrivacyServiceUnavailableError`; 4xx throws `PrivacyRequestError` (`status`, `code`). Global
+`fetch`, injectable via `fetch`. Nothing is logged.
+
 ### Other exports
 
 | Export | Use |
@@ -81,6 +158,9 @@ still personal data when linked back, so consent and the cross-border transfer a
 | `normalizePhone(s)` | Canonical `0xxxxxxxxx` form. Same as dilim-crm `phone_normalized` / linh-ai `normalize_phone` on standard forms; also fixes "+84 (0) …", "0084 …" and a 9-digit mobile that lost its 0, and returns `null` instead of raw digits when invalid (see `src/phone.ts`) |
 | `redactPII(s)` / `redactPIICapturing(s)` | Non-reversible `[đã ẩn: …]` redaction, byte-identical to dilim-agent-os |
 | `DATA_CLASSES`, `isDataClass`, `dataClassRank` | D0 public · D1 internal · D2 own personal · D3 sensitive (salary, CCCD, bank, health, biometrics) · D4 someone else's / org secret |
+| `PURPOSES`, `isPurpose`, `Purpose` | Closed consent vocabulary of spec §5.1; adding one is a new package version |
+| `PRIVACY_APP_IDS`, `isPrivacyAppId`, `PRIVACY_ERROR_CODES`, `ERASURE_ACTIONS` | App ids, error codes and erasure actions of the spec |
+| `DsarRequest`, `DsarLookupResponse`, `DsarExportResponse`, `DsarEraseResponse`, `ConsentEvent`, `ConsentCheckRequest`, `ConsentCheckResponse`, `DsarCreateRequest`, … | Wire types of spec §4–§6 (snake_case JSON keys) for the three `/privacy/v1/*` app endpoints, the consent ledger and the operator API |
 
 ## Development
 

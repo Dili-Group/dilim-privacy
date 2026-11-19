@@ -12,9 +12,9 @@ regenerate the vectors, then update this port until they pass again.
 ## Install
 
 ```bash
-uv add "dilim-privacy @ git+https://github.com/Dili-Group/dilim-privacy@privacy-py-v0.1.0#subdirectory=packages/privacy-py"
+uv add "dilim-privacy @ git+https://github.com/Dili-Group/dilim-privacy@privacy-py-v0.2.0#subdirectory=packages/privacy-py"
 # or, without uv:
-pip install "dilim-privacy @ git+https://github.com/Dili-Group/dilim-privacy@privacy-py-v0.1.0#subdirectory=packages/privacy-py"
+pip install "dilim-privacy @ git+https://github.com/Dili-Group/dilim-privacy@privacy-py-v0.2.0#subdirectory=packages/privacy-py"
 ```
 
 The repository is private, so the install needs a GitHub token with read access to it (a fine-grained token
@@ -28,7 +28,7 @@ RUN --mount=type=secret,id=gh_token \
     GIT_CONFIG_COUNT=1 \
     GIT_CONFIG_KEY_0="url.https://x-access-token:$(cat /run/secrets/gh_token)@github.com/.insteadOf" \
     GIT_CONFIG_VALUE_0="https://github.com/" \
-    pip install "dilim-privacy @ git+https://github.com/Dili-Group/dilim-privacy@privacy-py-v0.1.0#subdirectory=packages/privacy-py"
+    pip install "dilim-privacy @ git+https://github.com/Dili-Group/dilim-privacy@privacy-py-v0.2.0#subdirectory=packages/privacy-py"
 ```
 
 Build with `docker build --secret id=gh_token,env=GH_TOKEN .`. Never bake the token into an image layer.
@@ -68,6 +68,30 @@ return unmask(answer, masked.tokens)
 
 Masking reduces exposure; it does not make the data anonymous. Consent and the cross-border transfer
 assessment are still needed.
+
+## Free-text detection, request signing, consent client
+
+Same behaviour as the JS package (see the root README for the rules, measured precision/recall and limits);
+`spec/test-vectors.json` covers detection, signing and verification.
+
+```python
+from dilim_privacy import create_consent_client, mask_for_ai, sign_privacy_request, verify_privacy_request
+
+masked = mask_for_ai(chat_message, known, detect={"names": True, "addresses": True})
+
+headers = sign_privacy_request(secret=secret, app="linh-ai-os", method="POST", path="/v1/consents", body=body_bytes)
+result = verify_privacy_request(secret=secret, method="POST", path=path, raw_body=raw_bytes, headers=dict(request.headers))
+if not result.ok:  # result.reason is for logs; answer 401 {"error":"PRIVACY_AUTH"}
+    ...
+
+consent = create_consent_client(base_url, "linh-ai-os", secret, timeout=5.0)
+state = consent.check({"phone": phone}, ["ai_processing"])  # raises PrivacyServiceUnavailableError ⇒ fail closed
+```
+
+`verify_privacy_request` compares with `hmac.compare_digest`; `secret` may be a callable `app -> secret | None`.
+The consent client is synchronous (`urllib`, no new dependency): run it in a thread from async code. Wire types
+(`DsarRequest`, `ConsentEvent`, …) are `TypedDict`s; `PURPOSES`, `PRIVACY_APP_IDS`, `ERASURE_ACTIONS`,
+`PRIVACY_ERROR_CODES` and `is_purpose` / `is_privacy_app_id` mirror the JS names in snake_case.
 
 ## Other exports
 
