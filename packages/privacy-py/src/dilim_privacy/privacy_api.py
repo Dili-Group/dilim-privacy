@@ -186,6 +186,6 @@ class DsarCreateRequest(TypedDict):
 
 class DsarCreateResponse(TypedDict):
     id: str
-    status: Literal["pending"]
-    # ISO 8601: created + PRIVACY_DSAR_DUE_DAYS.
+    status: Literal["pending", "done"]  # "done" at once when no app is registered to call
+    # ISO 8601: created + PRIVACY_DSAR_DUE_DAYS_<TYPE> of the request type.
     due_at: str
