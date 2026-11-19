@@ -8,7 +8,9 @@
 //      lowercase, diacritics removed, đ→d. Names and addresses have no fixed shape, but the app sending the
 //      prompt knows exactly which ones are in it; folding makes "Hoà"/"Hòa"/"Hoa", "NGUYỄN-VĂN-AN" and
 //      unaccented spellings all match. Over-matching here only hides more, which is the safe direction.
-//   3. All spans are rendered at once onto the ORIGINAL text, so a later match can never land inside an
+//   3. Opt-in (`detect`): heuristic names and addresses in free text (detect.ts), only where passes 1–2 left
+//      nothing. Off by default, so existing callers get byte-identical output.
+//   4. All spans are rendered at once onto the ORIGINAL text, so a later match can never land inside an
 //      inserted token, and everything outside the spans stays byte-identical.
 //
 // Each distinct value gets a numbered token ("[TÊN_1]", "[SĐT_2]"); the same value always gets the same
@@ -18,6 +20,7 @@
 // memory for the request, never log or store it.
 //
 // FAIL-CLOSED like `redactPII`: non-string input throws; let it abort the AI call.
+import { detectSpans, type DetectOptions } from "./detect.js";
 import { normalizePhone } from "./phone.js";
 import { redactCore } from "./redact.js";
 import { extractionView } from "./text-invisibles.js";
@@ -33,6 +36,8 @@ export interface KnownValue {
 
 export interface MaskOptions {
   readonly known?: readonly KnownValue[];
+  /** Heuristic detection of names/addresses the caller did not pass in (spec §8). Off when absent. */
+  readonly detect?: DetectOptions;
 }
 
 export interface MaskResult {
@@ -119,7 +124,7 @@ export function maskForAI(text: unknown, options: MaskOptions = {}): MaskResult 
         throw new TypeError(`maskForAI() known value must be a string or null, got '${typeof k.value}'.`);
       }
       const value = (k.value ?? "").trim();
-      return { kind: k.kind, value, parts: fold(value).split(/[^\p{L}\p{N}]+/u).filter((p) => p !== "") };
+      return { kind: k.kind, value, parts: foldParts(value) };
     })
     .filter((k) => {
       const key = k.parts.join(" ");
@@ -138,6 +143,16 @@ export function maskForAI(text: unknown, options: MaskOptions = {}): MaskResult 
       if (overlaps(blocked, from, to)) continue;
       spans.push({ from, to, kind: k.kind, key: k.parts.join(" "), original: k.value });
       blocked.push({ from, to });
+    }
+  }
+
+  // Pass 3 — detected names/addresses, never over anything already masked. Keyed like known values, so a
+  // detected "Nguyen Van An" and a known "Nguyễn Văn An" share one token.
+  const detect = readDetect(options.detect);
+  if (detect.names === true || detect.addresses === true) {
+    for (const s of detectSpans(view.text, blocked, detect)) {
+      const original = view.text.slice(s.from, s.to);
+      spans.push({ from: s.from, to: s.to, kind: s.kind, key: foldParts(original).join(" "), original });
     }
   }
 
@@ -177,6 +192,27 @@ export function unmask(text: string, tokens: Readonly<Record<string, string>>): 
 
 function overlaps(ranges: readonly { from: number; to: number }[], from: number, to: number): boolean {
   return ranges.some((r) => from < r.to && r.from < to);
+}
+
+/** Runtime check for untyped callers: a typo like `detect: { name: true }` must fail loudly, not mask nothing. */
+function readDetect(detect: unknown): DetectOptions {
+  if (detect === undefined) return {};
+  if (typeof detect !== "object" || detect === null || Array.isArray(detect)) {
+    throw new TypeError("maskForAI() detect must be an object like { names: true, addresses: true }.");
+  }
+  const out: { names?: boolean; addresses?: boolean } = {};
+  for (const [key, value] of Object.entries(detect)) {
+    if ((key !== "names" && key !== "addresses") || (value !== undefined && typeof value !== "boolean")) {
+      throw new TypeError(`maskForAI() detect accepts names / addresses booleans, got '${key}'.`);
+    }
+    if (value !== undefined) out[key] = value;
+  }
+  return out;
+}
+
+/** Folded words of a value: the identity of a known or detected name/address. */
+function foldParts(value: string): string[] {
+  return fold(value).split(/[^\p{L}\p{N}]+/u).filter((p) => p !== "");
 }
 
 /** Lowercase, no diacritics, đ→d: "Hoà" / "Hòa" / "HOA" all fold to "hoa". */

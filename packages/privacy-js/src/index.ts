@@ -6,6 +6,7 @@ export {
   type ConsentClientOptions,
 } from "./consent-client.js";
 export { DATA_CLASSES, dataClassRank, isDataClass, type DataClass } from "./data-classes.js";
+export type { DetectedKind, DetectOptions } from "./detect.js";
 export { maskForAI, unmask, type KnownKind, type KnownValue, type MaskOptions, type MaskResult } from "./mask.js";
 export { normalizePhone } from "./phone.js";
 export {
