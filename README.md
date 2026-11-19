@@ -9,7 +9,7 @@ Nghị định 356/2025/NĐ-CP, sanctions in Nghị định 330/2026/NĐ-CP). Tr
 | `packages/privacy-js` | `@dili-group/privacy`: PII masking before AI calls (incl. opt-in free-text detection), request signing, consent client, privacy API types, phone normalisation, data classes | v0.2.0 |
 | `packages/privacy-py` | `dilim-privacy` (Python ≥ 3.12): same API in snake_case, for dilim-linh-ai-os | v0.2.0 |
 | `spec/` | `privacy-api.md` (the contract between apps and the privacy service); `test-vectors.json` generated from the JS build, every port must match it byte for byte; `detect-corpus.json` (synthetic corpus for detection) | |
-| `apps/service` | Consent ledger + data-subject requests (export/erase) across apps | planned (#2) |
+| `apps/service` | `@dili-group/privacy-service`: consent ledger + data-subject requests (lookup/export/erase) across apps — NestJS, Drizzle, Postgres | v0.1.0, not deployed (#2) |
 
 ## `@dili-group/privacy`
 
@@ -162,11 +162,43 @@ malformed answers throw `PrivacyServiceUnavailableError`; 4xx throws `PrivacyReq
 | `PRIVACY_APP_IDS`, `isPrivacyAppId`, `PRIVACY_ERROR_CODES`, `ERASURE_ACTIONS` | App ids, error codes and erasure actions of the spec |
 | `DsarRequest`, `DsarLookupResponse`, `DsarExportResponse`, `DsarEraseResponse`, `ConsentEvent`, `ConsentCheckRequest`, `ConsentCheckResponse`, `DsarCreateRequest`, … | Wire types of spec §4–§6 (snake_case JSON keys) for the three `/privacy/v1/*` app endpoints, the consent ledger and the operator API |
 
+## Privacy service (`apps/service`)
+
+Implements spec §3 (signing + replay store), §5 (consent ledger) and §6 (DSAR orchestration).
+
+| Route | Auth | What |
+|---|---|---|
+| `POST /v1/consents` | app signature | Append a grant/withdraw event (201 `{ id }`) |
+| `POST /v1/consents/check` | app signature | Current state per purpose; latest `occurred_at` wins |
+| `POST /v1/dsar` | bearer `PRIVACY_ADMIN_TOKEN` | Register a lookup/export/erase; fans out to the apps |
+| `GET /v1/dsar/:id` | bearer | Status per app, counts, `due_at`, `overdue` |
+| `GET /v1/dsar/:id/export` | bearer | Merged export bundle (export only, while open) |
+| `POST /v1/dsar/:id/close` | bearer | Wipe identifiers and export payloads |
+| `GET /health` | none | Database reachable |
+
+Tables (`apps/service/drizzle`): `consent_events` (append-only, subject keys only), `seen_signatures` (replay
+store, 600 s), `dsar_requests` (identifiers AES-256-GCM-encrypted until close), `dsar_app_calls` (one per app
+endpoint: status, attempts, backoff, counts), `dsar_exports` (encrypted, deleted on close). Environment:
+`apps/service/.env.example`. The DSAR worker runs in-process (`PRIVACY_DSAR_POLL_MS`), claims due calls with
+`FOR UPDATE SKIP LOCKED` and retries with exponential backoff (1 min doubling, max 6 h) up to
+`PRIVACY_DSAR_MAX_ATTEMPTS`. Logs carry ids, apps, statuses and counts only.
+
+```bash
+pnpm --filter @dili-group/privacy build                 # the service builds on the package's dist
+cd apps/service
+pnpm db:generate                                        # after a schema change; commit drizzle/
+# DB tests need a throwaway Postgres; without TEST_DATABASE_URL they skip
+docker run -d --name privacy-svc-test -p 127.0.0.1:5436:5432 -e POSTGRES_PASSWORD=test -e POSTGRES_DB=privacy_test postgres:16-alpine
+TEST_DATABASE_URL=postgres://postgres:test@127.0.0.1:5436/privacy_test pnpm test
+pnpm build && pnpm migrate && pnpm start                # migrate = node dist/db/migrate.js (DATABASE_URL)
+docker build -f apps/service/Dockerfile -t dilim-privacy-service .   # from the repo root
+```
+
 ## Development
 
 ```bash
 pnpm install
-pnpm typecheck && pnpm test && pnpm build
+pnpm typecheck && pnpm test && pnpm build   # typecheck/test build the package first: apps/service uses its dist
 node spec/generate-vectors.mjs          # after any JS behaviour change; commit the diff
 cd packages/privacy-py && uv sync && uv run pytest -q
 ```

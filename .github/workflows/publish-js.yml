@@ -30,9 +30,9 @@ jobs:
           v=$(node -p "require('./packages/privacy-js/package.json').version")
           test "privacy-js-v$v" = "$GITHUB_REF_NAME" || { echo "tag $GITHUB_REF_NAME != privacy-js-v$v"; exit 1; }
       - run: pnpm install --frozen-lockfile
-      - run: pnpm typecheck
-      - run: pnpm test
-      - run: pnpm build
+      - run: pnpm --filter @dili-group/privacy typecheck
+      - run: pnpm --filter @dili-group/privacy test
+      - run: pnpm --filter @dili-group/privacy build
       - uses: actions/upload-artifact@v4
         with:
           name: privacy-js

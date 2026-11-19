@@ -149,7 +149,8 @@ export interface DsarCreateRequest {
 
 export interface DsarCreateResponse {
   readonly id: string;
-  readonly status: "pending";
-  /** ISO 8601: created + `PRIVACY_DSAR_DUE_DAYS`. */
+  /** `done` at once when no app is registered to call. */
+  readonly status: "pending" | "done";
+  /** ISO 8601: created + `PRIVACY_DSAR_DUE_DAYS_<TYPE>` of the request type. */
   readonly due_at: string;
 }
