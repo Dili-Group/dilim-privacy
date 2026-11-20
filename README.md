@@ -6,8 +6,8 @@ Nghị định 356/2025/NĐ-CP, sanctions in Nghị định 330/2026/NĐ-CP). Tr
 
 | Path | What | Status |
 |---|---|---|
-| `packages/privacy-js` | `@dili-group/privacy`: PII masking before AI calls (incl. opt-in free-text detection), request signing, consent client, privacy API types, phone normalisation, data classes | v0.2.0 |
-| `packages/privacy-py` | `dilim-privacy` (Python ≥ 3.12): same API in snake_case, for dilim-linh-ai-os | v0.2.0 |
+| `packages/privacy-js` | `@dili-group/privacy`: PII masking before AI calls (incl. opt-in free-text detection), request signing, consent client, privacy API types, phone normalisation, data classes | v0.2.1 |
+| `packages/privacy-py` | `dilim-privacy` (Python ≥ 3.12): same API in snake_case, for dilim-linh-ai-os | v0.2.1 |
 | `spec/` | `privacy-api.md` (the contract between apps and the privacy service); `test-vectors.json` generated from the JS build, every port must match it byte for byte; `detect-corpus.json` (synthetic corpus for detection) | |
 | `apps/service` | `@dili-group/privacy-service`: consent ledger + data-subject requests (lookup/export/erase) across apps — NestJS, Drizzle, Postgres | v0.1.0, not deployed (#2) |
 
