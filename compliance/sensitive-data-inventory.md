@@ -1,4 +1,4 @@
-> **BẢN NHÁP — chờ luật sư duyệt.** Chưa có giá trị pháp lý. Cập nhật: 2026-11-19.
+> **BẢN SOẠN SẴN — không qua luật sư** (chủ sở hữu quyết định 2026-11-20). Chưa có giá trị pháp lý cho tới khi ký. Điền các ô `[…]`, tự đối chiếu Công báo và xử lý các điểm `[CẦN XÁC NHẬN]` trước khi ký, nộp hoặc công bố. Bản Word/PDF: thư mục `export/` (README §6).
 
 # Danh mục dữ liệu cá nhân nhạy cảm (issue #15)
 
@@ -13,21 +13,21 @@ NĐ 356/2025 Điều 4.1. Các mục liên quan tới DiLiM:
 | (đ) | Dữ liệu sinh trắc học | Office: vector khuôn mặt chấm công |
 | (h) | Vị trí xác định qua dịch vụ định vị | Office: GPS chấm công |
 | (i) | **Hình ảnh** thẻ căn cước/CCCD/CMND | Mini-app hợp đồng đại lý (ảnh 2 mặt); có thể trong `employee_documents` của Office |
-| (k) | Thông tin tài khoản/thẻ ngân hàng, tài chính khách hàng tại tổ chức tín dụng | Số tài khoản trong Office, mini-app, linh-ai-os — `[CẦN LUẬT SƯ XÁC NHẬN]` điểm (k) có áp dụng cho số tài khoản do người sử dụng lao động/đối tác giữ không |
+| (k) | Thông tin tài khoản/thẻ ngân hàng, tài chính khách hàng tại tổ chức tín dụng | Số tài khoản trong Office, mini-app, linh-ai-os — `[CẦN XÁC NHẬN]` điểm (k) có áp dụng cho số tài khoản do người sử dụng lao động/đối tác giữ không |
 
 Ngược lại, **số** định danh cá nhân (số CCCD), SĐT, hình ảnh cá nhân là dữ liệu cơ bản (NĐ 356 Điều 3.6,
-3.7). Lương không có trong danh mục Điều 4.1 `[CẦN LUẬT SƯ XÁC NHẬN]`. Giọng nói/ghi âm họp chỉ là sinh trắc
-học khi dùng để nhận dạng (Luật Điều 31.2) `[CẦN LUẬT SƯ XÁC NHẬN]`.
+3.7). Lương không có trong danh mục Điều 4.1 `[CẦN XÁC NHẬN]`. Giọng nói/ghi âm họp chỉ là sinh trắc
+học khi dùng để nhận dạng (Luật Điều 31.2) `[CẦN XÁC NHẬN]`.
 
 **Nội bộ.** Lớp `D3` của `@dili-group/privacy` rộng hơn: sức khỏe, CCCD (số và ảnh), ngân hàng, lương, sinh
-trắc học, vị trí. Áp dụng D3 cho mọi thứ trên giữ an toàn bất kể luật sư kết luận thế nào.
+trắc học, vị trí. Áp dụng D3 cho mọi thứ trên giữ an toàn bất kể cách hiểu pháp lý nào được chọn.
 
 **Nghĩa vụ riêng khi xử lý nhạy cảm**
 - Thông báo cho chủ thể rằng dữ liệu là nhạy cảm khi xin đồng ý (NĐ 356 Điều 6.4); đồng ý theo từng mục đích,
   không mặc định (Luật Điều 9.4; NĐ 356 Điều 6.3).
 - Sức khỏe: cần đồng ý để thu thập, xử lý (Luật Điều 26.1(a)). Tổ chức hoạt động trong lĩnh vực sức khỏe không
   được cung cấp dữ liệu cho bên cung cấp dịch vụ y tế, bảo hiểm sức khỏe/nhân thọ thứ ba trừ khi chủ thể yêu cầu
-  bằng văn bản (Điều 26.2) — `[CẦN LUẬT SƯ XÁC NHẬN]` DiLiM có thuộc "lĩnh vực sức khỏe" không.
+  bằng văn bản (Điều 26.2) — `[CẦN XÁC NHẬN]` DiLiM có thuộc "lĩnh vực sức khỏe" không.
 - Quy định phân quyền hạn chế truy cập, quy trình xử lý và biện pháp bảo mật (NĐ 356 Điều 4.2).
 - Khi chuyển dữ liệu nhạy cảm: bảo đảm an ninh vật lý, mã hóa, ẩn danh hóa (NĐ 356 Điều 7.2).
 - Xử lý trực tiếp dữ liệu nhạy cảm làm **mất miễn trừ** DPIA và DPO cho doanh nghiệp nhỏ/khởi nghiệp/siêu nhỏ

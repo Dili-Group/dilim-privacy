@@ -1,8 +1,9 @@
-> **BẢN NHÁP — chờ luật sư duyệt.** Chưa có giá trị pháp lý. Cập nhật: 2026-11-19.
+> **BẢN SOẠN SẴN — không qua luật sư** (chủ sở hữu quyết định 2026-11-20). Chưa có giá trị pháp lý cho tới khi ký. Điền các ô `[…]`, tự đối chiếu Công báo và xử lý các điểm `[CẦN XÁC NHẬN]` trước khi ký, nộp hoặc công bố. Bản Word/PDF: thư mục `export/` (README §6).
 
 # Hồ sơ tuân thủ bảo vệ dữ liệu cá nhân — DiLiM
 
-Bộ bản nháp cho luật sư rà soát (issue #3, Phase 3). Chưa nộp, chưa công bố. Thông tin về hệ thống lấy từ khảo
+Bộ hồ sơ soạn sẵn (issue #3, Phase 3). Chủ sở hữu quyết định không thuê luật sư rà soát (2026-11-20): chủ
+sở hữu tự điền, tự xử lý các điểm ở §5 rồi ký. Chưa nộp, chưa công bố. Thông tin về hệ thống lấy từ khảo
 sát chỉ-đọc các repo DiLiM ngày 2026-11-19 (không mở secret hay dữ liệu thật); trích dẫn pháp luật lấy từ bản
 hợp nhất trên luatvietnam.vn — **phải đối chiếu Công báo** trước khi dùng.
 
@@ -10,15 +11,15 @@ hợp nhất trên luatvietnam.vn — **phải đối chiếu Công báo** trư�
 
 | Tệp | Nội dung | Issue | Ai duyệt / hành động |
 |---|---|---|---|
-| [`ropa.md`](ropa.md) | Danh mục hoạt động xử lý theo app × hoạt động × mục đích × dữ liệu × bên nhận × cơ sở pháp lý | #3 | DPO giữ; chủ sở hữu xác nhận pháp nhân, region; luật sư duyệt cơ sở pháp lý |
-| [`sensitive-data-inventory.md`](sensitive-data-inventory.md) | Nơi có dữ liệu nhạy cảm (sức khỏe, CCCD, ngân hàng, lương, sinh trắc, vị trí), kiểm soát, khoảng trống, việc theo app | #15 | Luật sư (phân loại); trưởng kỹ thuật từng app (sub-issue) |
-| [`dpia.md`](dpia.md) | Hồ sơ đánh giá tác động xử lý (nội dung Mẫu số 10) | #14 | Luật sư; ban giám đốc ký; DPO nộp A05 |
-| [`tia.md`](tia.md) | Đánh giá chuyển dữ liệu ra nước ngoài theo nhà cung cấp (nội dung Mẫu số 09) | #14 | Luật sư; chủ sở hữu (region, cấu hình nhà cung cấp); DPO nộp A05 |
-| [`dpo-appointment.md`](dpo-appointment.md) | Phân tích nghĩa vụ + miễn trừ, mẫu quyết định chỉ định, đào tạo | #16 | Luật sư; ban giám đốc ký quyết định |
-| [`incident-response.md`](incident-response.md) | Quy trình sự cố, báo A05 trong 72 giờ, mẫu thông báo, nhật ký, diễn tập | #17 | Luật sư; ban giám đốc chỉ định vai trò; DPO tổ chức diễn tập |
-| [`processors-dpa.md`](processors-dpa.md) | Nhà cung cấp × DPA × region × lưu/huấn luyện × việc cần ký/cấu hình | #18 | Luật sư; chủ sở hữu từng tài khoản nhà cung cấp |
-| [`privacy-notice.md`](privacy-notice.md) | Chính sách quyền riêng tư công khai (`notice_version: 2026-11-19`) + thông báo nhân viên | #19 | Luật sư; ban giám đốc; kỹ thuật hiển thị ở từng app |
-| [`retention-schedule.md`](retention-schedule.md) | Thời hạn lưu đề xuất × căn cứ × hành động × khóa cấu hình | #20 | Luật sư (thời hạn luật chuyên ngành); kỹ thuật (job xóa) |
+| [`ropa.md`](ropa.md) | Danh mục hoạt động xử lý theo app × hoạt động × mục đích × dữ liệu × bên nhận × cơ sở pháp lý | #3 | DPO giữ; chủ sở hữu xác nhận pháp nhân, region, cơ sở pháp lý |
+| [`sensitive-data-inventory.md`](sensitive-data-inventory.md) | Nơi có dữ liệu nhạy cảm (sức khỏe, CCCD, ngân hàng, lương, sinh trắc, vị trí), kiểm soát, khoảng trống, việc theo app | #15 | Chủ sở hữu (phân loại); trưởng kỹ thuật từng app (sub-issue) |
+| [`dpia.md`](dpia.md) | Hồ sơ đánh giá tác động xử lý (nội dung Mẫu số 10) | #14 | Ban giám đốc ký; DPO nộp A05 |
+| [`tia.md`](tia.md) | Đánh giá chuyển dữ liệu ra nước ngoài theo nhà cung cấp (nội dung Mẫu số 09) | #14 | Chủ sở hữu (region, cấu hình nhà cung cấp); ban giám đốc ký; DPO nộp A05 |
+| [`dpo-appointment.md`](dpo-appointment.md) | Phân tích nghĩa vụ + miễn trừ, mẫu quyết định chỉ định, đào tạo | #16 | Ban giám đốc ký quyết định |
+| [`incident-response.md`](incident-response.md) | Quy trình sự cố, báo A05 trong 72 giờ, mẫu thông báo, nhật ký, diễn tập | #17 | Ban giám đốc chỉ định vai trò, ký; DPO tổ chức diễn tập |
+| [`processors-dpa.md`](processors-dpa.md) | Nhà cung cấp × DPA × region × lưu/huấn luyện × việc cần ký/cấu hình | #18 | Chủ sở hữu từng tài khoản nhà cung cấp |
+| [`privacy-notice.md`](privacy-notice.md) | Chính sách quyền riêng tư công khai (`notice_version: 2026-11-19`) + thông báo nhân viên | #19 | Ban giám đốc ký; kỹ thuật hiển thị ở từng app |
+| [`retention-schedule.md`](retention-schedule.md) | Thời hạn lưu đề xuất × căn cứ × hành động × khóa cấu hình | #20 | Ban giám đốc ký; kỹ thuật (job xóa) |
 
 Liên quan: `spec/privacy-api.md` (hợp đồng kỹ thuật: mục đích §5.1, DSAR §6, retention §7, che văn bản tự do §8);
 sổ đồng ý #12; quyền chủ thể #13; che tên/địa chỉ #21. Theo dõi chung: Dili-Group/dilim-office-os#210.
@@ -55,13 +56,13 @@ sổ đồng ý #12; quyền chủ thể #13; che tên/địa chỉ #21. Theo d�
 
 | Hạng mục | Trạng thái | Việc tiếp theo |
 |---|---|---|
-| Bộ bản nháp | Xong bản nháp 2026-11-19 | Gửi luật sư |
-| Đồng ý của khách | **Chưa có ở app nào** | Sổ đồng ý #12; thông báo #19 |
-| DPIA, TIA | Chưa nộp; hạn 60 ngày đã qua | Hoàn thiện + nộp sớm nhất (#14) |
-| DPO | Chưa chỉ định | Quyết định (#16) |
-| Quy trình sự cố | Chưa có | Duyệt + diễn tập (#17) |
-| DPA | DPA chuẩn tự động ở đa số nhà cung cấp; DeepSeek không có; 9 nhà cung cấp chưa rà (gồm Forge chưa xác định) | #18 |
-| Thời hạn lưu | Một phần (Agent OS, log CRM); job Office đang tắt; backup không xóa, không mã hóa | #20 |
+| Bộ hồ sơ | Soạn sẵn xong 2026-11-20, không qua luật sư; bản Word/PDF ở thư mục `export/` | Chủ sở hữu điền ô `[…]`, xử lý §5, ký |
+| Đồng ý của khách | Sổ đồng ý (service) và luồng đồng ý ở các app đã có trên nhánh `dev`, cờ tắt; **chưa chạy trên prod** | Deploy service privacy; công bố chính sách rồi bật `PRIVACY_CONSENT_UI_ENABLED` (#12, #19) |
+| DPIA, TIA | Chưa nộp; hạn 60 ngày đã qua | Chuyển nội dung văn bản 04, 05 vào Mẫu 02a + 10, 01a + 09; nộp sớm nhất (#14) |
+| DPO | Chưa chỉ định | Ký quyết định (văn bản 06, #16) |
+| Quy trình sự cố | Soạn sẵn | Ký, điền vai trò, diễn tập (#17) |
+| DPA | DPA chuẩn tự động ở đa số nhà cung cấp; DeepSeek không có; 9 nhà cung cấp chưa rà (gồm Forge chưa xác định) | Việc trong `processors-dpa.md` §3 (#18) |
+| Thời hạn lưu | Job xóa theo spec §7 ở các app đã có trên `dev`, cờ tắt, mặc định chạy thử; backup không xóa, không mã hóa | Ký quy định; đặt `PRIVACY_RETENTION_<CATEGORY>_DAYS`, chạy thử rồi bật (#20) |
 
 ## 4. Việc của chủ sở hữu (không xác định được từ mã nguồn)
 
@@ -77,15 +78,18 @@ sổ đồng ý #12; quyền chủ thể #13; che tên/địa chỉ #21. Theo d�
 10. Giá trị thực tế của `*_RETENTION_MODE` trong Doppler prd của Office OS.
 11. `timmach_lead.quiz` chứa gì; ảnh CCCD có được tải lên `employee_documents` không.
 
-## 5. Điểm cần luật sư xác nhận
+## 5. Điểm cần xác nhận trước khi ký, nộp
 
-Mỗi điểm `[CẦN LUẬT SƯ XÁC NHẬN]` có đánh dấu tại tệp nêu ở cột cuối (L01, L22 chỉ nêu ở đây). Mã rủi ro
+Không có luật sư rà soát: chủ sở hữu tự quyết từng điểm dưới đây (đối chiếu văn bản gốc trên Công báo), rồi sửa
+câu tương ứng trong tệp nêu ở cột cuối.
+
+Mỗi điểm `[CẦN XÁC NHẬN]` có đánh dấu tại tệp nêu ở cột cuối (L01, L22 chỉ nêu ở đây). Mã rủi ro
 `R1`–`R11` trong `dpia.md` §7 khác mã thời hạn lưu `R01`–`R26`.
 
 | # | Câu hỏi | Tệp |
 |---|---|---|
 | L01 | Đối chiếu mọi trích dẫn với Công báo (nguồn đọc: bản hợp nhất luatvietnam.vn); tên đầy đủ NĐ 356; Nghị quyết 22/2026/NQ-CP về Công an tỉnh tiếp nhận hồ sơ (chỉ thấy qua chú thích) | README, dpia, dpo-appointment |
-| L02 | Gọi API AI/STT/embedding ở nước ngoài có là chuyển xuyên biên giới theo Luật Điều 20.1(c) (bản nháp giả định có) | tia |
+| L02 | Gọi API AI/STT/embedding ở nước ngoài có là chuyển xuyên biên giới theo Luật Điều 20.1(c) (bản soạn sẵn giả định có) | tia |
 | L03 | Hồ sơ DPIA/TIA nộp muộn (xử lý bắt đầu trước 2026): thực tiễn A05/Công an tỉnh; nguy cơ buộc dừng xử lý (NĐ 330 Điều 55.3(b)) | dpia |
 | L04 | DiLiM (bán thực phẩm bảo vệ sức khỏe, có "bác sĩ" tư vấn trên CRM) có thuộc "hoạt động trong lĩnh vực sức khỏe" theo Luật Điều 26.2 không | sensitive-data-inventory, dpia |
 | L05 | Số tài khoản ngân hàng do người sử dụng lao động/đối tác giữ có thuộc NĐ 356 Điều 4.1(k) không; lương có là dữ liệu nhạy cảm không | sensitive-data-inventory |
@@ -107,3 +111,47 @@ Mỗi điểm `[CẦN LUẬT SƯ XÁC NHẬN]` có đánh dấu tại tệp nêu
 | L21 | MFA bắt buộc (NĐ 356 Điều 9.3(b), xử lý dữ liệu lớn) có áp dụng cho DiLiM | dpia |
 | L22 | Phí xử lý yêu cầu chủ thể: không thấy quy định trong Luật và NĐ 356 — xác nhận không được thu | README |
 | L23 | Meta CAPI/Custom Audiences (SĐT băm) là quảng cáo theo hành vi (Luật Điều 28.8) — mức đồng ý cần có | tia, ropa |
+
+## 6. Bản Word/PDF (`export/`)
+
+Bản để in, ký, đóng dấu: `export/docx/` (sửa được) và `export/pdf/`, đánh số 01–10 theo thứ tự ở §1 (01 là
+tệp này). Tệp `.md` vẫn là bản gốc: sửa nội dung thì sửa `.md` rồi xuất lại. Bản Word dùng để điền các ô `[…]` khi
+ký (bản sao để ký), không dùng để sửa nội dung.
+
+| Số | Tệp | Tên loại — trích yếu |
+|---|---|---|
+| 01 | `01-bao-cao-tong-hop` | Báo cáo — tổng hợp hồ sơ (README, bỏ §6) |
+| 02 | `02-danh-muc-hoat-dong-xu-ly` | Báo cáo — danh mục hoạt động xử lý (`ropa.md`) |
+| 03 | `03-du-lieu-nhay-cam` | Báo cáo — rà soát dữ liệu nhạy cảm (`sensitive-data-inventory.md`) |
+| 04 | `04-danh-gia-tac-dong-xu-ly-dpia` | Báo cáo — DPIA (`dpia.md`) |
+| 05 | `05-danh-gia-chuyen-du-lieu-ra-nuoc-ngoai-tia` | Báo cáo — TIA (`tia.md`) |
+| 06 | `06-quyet-dinh-chi-dinh-dpo` | Quyết định chỉ định DPO (mẫu §3, chép trong `build.cjs` — sửa mẫu thì sửa cả hai) + Phụ lục I (§1–§2), Phụ lục II đào tạo (§4) (`dpo-appointment.md`) |
+| 07 | `07-quy-trinh-xu-ly-su-co` | Quy trình xử lý sự cố (`incident-response.md`) |
+| 08 | `08-ra-soat-ben-xu-ly-dpa` | Báo cáo — rà soát bên xử lý (`processors-dpa.md`) |
+| 09 | `09-chinh-sach-quyen-rieng-tu` | Chính sách quyền riêng tư (`privacy-notice.md`); điều kiện công bố trong phần ghi chú cho người triển khai hiện ở đầu văn bản, tô vàng — xóa trước khi công bố |
+| 10 | `10-quy-dinh-thoi-han-luu-tru` | Quy định thời hạn lưu trữ (`retention-schedule.md`) |
+
+**Thể thức** theo Nghị định 30/2020/NĐ-CP (Phụ lục I): khổ A4; lề trên 20 mm, dưới 20 mm, trái 30 mm, phải 15 mm;
+phông Times New Roman, chữ đen; quốc hiệu (12, đậm) và tiêu ngữ (13, đậm, kẻ dưới); tên cơ quan (13, đậm, kẻ
+dưới); số và ký hiệu (`BC`, `QĐ`, `QT`, `CS`, `QyĐ`); địa danh, ngày tháng (nghiêng); tên loại và trích yếu
+(14, đậm, kẻ dưới); nội dung 14, căn đều, thụt đầu dòng 1 cm, cách đoạn 6 pt, dòng đơn; kết thúc bằng `./.`;
+chức vụ, họ tên người ký; "Nơi nhận" (12, nghiêng đậm; danh sách 11); số trang giữa đầu trang từ trang 2.
+Văn bản có bảng nhiều cột (02, 03, 08, 10) trình bày khổ ngang, bảng cỡ 10–12. Liên kết nguồn chuyển thành chú
+thích cuối trang; sơ đồ luồng dữ liệu ở 04 dùng Courier New để giữ căn chỉnh.
+
+**Khác với bản `.md`:** bỏ dòng trạng thái đầu tệp; tên tệp nội bộ đổi thành tên văn bản kèm số (vd. "Báo cáo
+TIA (văn bản 05)"); bỏ số issue; `§` thành "mục"; ngày theo dd/mm/yyyy. Mọi ô `[…]`, `[CẦN XÁC NHẬN]` được tô
+vàng: điền hoặc xử lý rồi bỏ tô màu trước khi ký.
+
+**Trước khi dùng:** điền tên công ty, ký hiệu viết tắt, địa danh, chức vụ và họ tên người ký (mặc định ghi
+"GIÁM ĐỐC"). Văn bản 04 và 05 là nội dung báo cáo; khi nộp A05 phải chuyển vào đúng **Mẫu số 10** (kèm Mẫu 02a)
+và **Mẫu số 09** (kèm Mẫu 01a) của NĐ 356/2025 (sửa bởi NĐ 392/2026).
+
+**Xuất lại** (WSL, máy có Microsoft Word):
+
+```bash
+npm install --prefix /tmp/docx-tool docx@9.15.1          # công cụ tạm, không phải dependency của repo
+NODE_PATH=/tmp/docx-tool/node_modules node compliance/export/build.cjs   # ghi compliance/export/docx/
+# PDF bằng Word (đúng bộ dựng hình người nhận dùng): chép docx sang ổ Windows rồi
+powershell.exe -ExecutionPolicy Bypass -File <thư mục Windows>\to-pdf.ps1 -InDir <...>\docx -OutDir <...>\pdf
+```
