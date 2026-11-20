@@ -173,6 +173,7 @@ Implements spec §3 (signing + replay store), §5 (consent ledger) and §6 (DSAR
 | `POST /v1/dsar` | bearer `PRIVACY_ADMIN_TOKEN` | Register a lookup/export/erase; fans out to the apps |
 | `GET /v1/dsar/:id` | bearer | Status per app, counts, `due_at`, `overdue` |
 | `GET /v1/dsar/:id/export` | bearer | Merged export bundle (export only, while open) |
+| `POST /v1/dsar/:id/retry` | bearer | Re-queue the `failed` calls of an open request (409 once closed) |
 | `POST /v1/dsar/:id/close` | bearer | Wipe identifiers and export payloads; pending calls of a lookup/export become `abandoned`, an erase with a call not `done` is refused (409 `PRIVACY_NOT_READY`) |
 | `GET /health` | none | Database reachable |
 

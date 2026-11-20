@@ -187,6 +187,27 @@ export class DsarService {
     return { id, status: "closed" };
   }
 
+  /** Re-queues every `failed` call of an open request (fresh attempts, due now). Idempotent; 409 once closed. */
+  async retry(id: string): Promise<{ id: string; status: string; requeued: number }> {
+    await this.find(id);
+    const out = await this.database.db.transaction(async (tx) => {
+      // Same lock as close() and the worker's finish().
+      const [request] = await tx.select({ status: dsarRequests.status }).from(dsarRequests).where(eq(dsarRequests.id, id)).for("update");
+      if (request === undefined) throw notFound();
+      if (request.status === "closed") throw notReady();
+      const rows = await tx
+        .update(dsarAppCalls)
+        .set({ status: "pending", attempts: 0, nextAttemptAt: sql`now()`, lastErrorCode: null, updatedAt: sql`now()` })
+        .where(and(eq(dsarAppCalls.requestId, id), eq(dsarAppCalls.status, "failed")))
+        .returning({ id: dsarAppCalls.id });
+      if (rows.length === 0) return { status: request.status, requeued: 0 };
+      await tx.update(dsarRequests).set({ status: "pending" }).where(eq(dsarRequests.id, id));
+      return { status: "pending", requeued: rows.length };
+    });
+    this.logger.log(`dsar retry id=${id} calls_requeued=${out.requeued}`);
+    return { id, ...out };
+  }
+
   private async find(id: string) {
     const [request] = await this.database.db.select().from(dsarRequests).where(eq(dsarRequests.id, id));
     if (request === undefined) throw notFound();
