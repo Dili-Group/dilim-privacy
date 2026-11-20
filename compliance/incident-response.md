@@ -55,7 +55,7 @@ Bên xử lý (nhà cung cấp) báo sự cố cho DiLiM ⇒ T0 là lúc DiLiM n
 THÔNG BÁO VI PHẠM QUY ĐỊNH BẢO VỆ DỮ LIỆU CÁ NHÂN
 Kính gửi: Cục An ninh mạng và phòng, chống tội phạm sử dụng công nghệ cao – Bộ Công an
 
-1. Bên kiểm soát: [TÊN CÔNG TY], MST […], địa chỉ […], người đại diện […].
+1. Bên kiểm soát: Công ty cổ phần DiLi Supplement, MST 0317563019, địa chỉ 50 đường số T21, Khu The Manhattan Glory — Dự án Khu dân cư và công viên Phước Thiện, Phường Long Bình, Thành phố Thủ Đức, Thành phố Hồ Chí Minh, Việt Nam, người đại diện: bà Đặng Thị Trà My, Giám đốc.
 2. Đầu mối bảo vệ dữ liệu cá nhân: [HỌ TÊN], [CHỨC VỤ], [EMAIL], [SĐT].
 3. Mô tả vi phạm:
    - Thời điểm xảy ra (ước tính): […]; thời điểm phát hiện: [ngày giờ];
@@ -67,11 +67,11 @@ Kính gửi: Cục An ninh mạng và phòng, chống tội phạm sử dụng c
 4. Hậu quả có thể xảy ra: [lừa đảo, mạo danh, ảnh hưởng danh dự, phân biệt đối xử …].
 5. Biện pháp đã và sẽ thực hiện: [khoanh vùng …; thông báo chủ thể …; khắc phục …; thời hạn …].
 6. Tài liệu kèm theo: biên bản xác nhận vi phạm; [log, ảnh chụp …].
-                                    [NGƯỜI ĐẠI DIỆN] (ký, đóng dấu), [ngày giờ gửi]
+                                    GIÁM ĐỐC Đặng Thị Trà My (ký, đóng dấu), [ngày giờ gửi]
 ```
 
 Mẫu báo chủ thể (ngắn, tiếng Việt dễ hiểu): việc gì xảy ra, khi nào, dữ liệu nào của Anh/Chị, DiLiM đã làm gì,
-Anh/Chị nên làm gì (vd. cảnh giác cuộc gọi giả mạo, không cung cấp OTP), đầu mối hỏi đáp `[EMAIL/SĐT]`.
+Anh/Chị nên làm gì (vd. cảnh giác cuộc gọi giả mạo, không cung cấp OTP), đầu mối hỏi đáp `[EMAIL]`, điện thoại 0967 752 941.
 
 ## 4. Nhật ký sự cố
 
