@@ -1,4 +1,4 @@
-> **BẢN NHÁP — chờ luật sư duyệt.** Chưa có giá trị pháp lý. Cập nhật: 2026-11-19.
+> **BẢN SOẠN SẴN — không qua luật sư** (chủ sở hữu quyết định 2026-11-20). Chưa có giá trị pháp lý cho tới khi ký. Điền các ô `[…]`, tự đối chiếu Công báo và xử lý các điểm `[CẦN XÁC NHẬN]` trước khi ký, nộp hoặc công bố. Bản Word/PDF: thư mục `export/` (README §6).
 
 # Chỉ định bộ phận, nhân sự bảo vệ dữ liệu cá nhân (issue #16)
 
@@ -19,7 +19,7 @@ thuê tổ chức, cá nhân cung cấp dịch vụ (Luật 91/2025 Điều 33.2
 
 | Câu hỏi | Trả lời | Căn cứ |
 |---|---|---|
-| DiLiM là doanh nghiệp nhỏ/siêu nhỏ/khởi nghiệp? | `[CHỦ SỞ HỮU]` số lao động BHXH, doanh thu, nguồn vốn — tiêu chí theo NĐ 80/2021/NĐ-CP `[CẦN LUẬT SƯ XÁC NHẬN]` | |
+| DiLiM là doanh nghiệp nhỏ/siêu nhỏ/khởi nghiệp? | `[CHỦ SỞ HỮU]` số lao động BHXH, doanh thu, nguồn vốn — tiêu chí theo NĐ 80/2021/NĐ-CP `[CẦN XÁC NHẬN]` | |
 | DiLiM có trực tiếp xử lý dữ liệu nhạy cảm? | **Có**: tình trạng sức khỏe khách (CRM, linh-ai-os, phản hồi), sinh trắc học khuôn mặt và vị trí GPS của nhân viên (Office), ảnh CCCD đại lý (mini-apps) | NĐ 356 Điều 4.1(d), (đ), (h), (i); `sensitive-data-inventory.md` |
 | Kết luận | **Dù có là doanh nghiệp nhỏ, DiLiM vẫn phải chỉ định DPO** (và lập DPIA) vì trực tiếp xử lý dữ liệu nhạy cảm | Luật Điều 38.2–3 |
 
@@ -35,7 +35,7 @@ thỏa thuận bảo mật, không đào tạo: cảnh cáo hoặc 10–20 tri�
 | C. Thuê tổ chức dịch vụ | ≥ 03 nhân sự đủ điều kiện, có hồ sơ năng lực | NĐ 356 Điều 16 |
 | Kết hợp A + B/C | Được phép | NĐ 356 Điều 16.4 |
 
-`[CẦN LUẬT SƯ XÁC NHẬN]` nhân sự kiêm nhiệm (vd. trưởng IT hoặc pháp chế) có đáp ứng; chứng nhận "được đào tạo"
+`[CẦN XÁC NHẬN]` nhân sự kiêm nhiệm (vd. trưởng IT hoặc pháp chế) có đáp ứng; chứng nhận "được đào tạo"
 cần do đơn vị nào cấp.
 
 ## 3. Mẫu quyết định chỉ định
@@ -52,7 +52,7 @@ Số: …/QĐ-[…]                                         Độc lập – T�
 
 Căn cứ Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15;
 Căn cứ Nghị định số 356/2025/NĐ-CP quy định chi tiết một số điều và biện pháp thi hành Luật Bảo vệ dữ liệu
-cá nhân [`[CẦN LUẬT SƯ XÁC NHẬN]` tên đầy đủ của Nghị định]; Nghị định số 392/2026/NĐ-CP;
+cá nhân [`[CẦN XÁC NHẬN]` tên đầy đủ của Nghị định]; Nghị định số 392/2026/NĐ-CP;
 Căn cứ Điều lệ [TÊN CÔNG TY];
 Xét năng lực, kinh nghiệm của nhân sự được chỉ định,
 

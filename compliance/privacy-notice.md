@@ -1,4 +1,4 @@
-> **BẢN NHÁP — chờ luật sư duyệt.** Chưa có giá trị pháp lý. Cập nhật: 2026-11-19.
+> **BẢN SOẠN SẴN — không qua luật sư** (chủ sở hữu quyết định 2026-11-20). Chưa có giá trị pháp lý cho tới khi ký. Điền các ô `[…]`, tự đối chiếu Công báo và xử lý các điểm `[CẦN XÁC NHẬN]` trước khi ký, nộp hoặc công bố. Bản Word/PDF: thư mục `export/` (README §6).
 
 # Chính sách quyền riêng tư (thông báo xử lý dữ liệu cá nhân) (issue #19)
 
@@ -14,7 +14,7 @@ Ghi chú cho người triển khai (không hiển thị cho người dùng):
 - Thông báo phải có trước khi thu thập (Luật 91/2025 Điều 11.1); đồng ý phải theo từng mục đích, không đánh
   dấu sẵn, im lặng không phải đồng ý (Luật Điều 9.4; NĐ 356 Điều 6.3); dữ liệu nhạy cảm phải nói rõ là nhạy cảm
   (NĐ 356 Điều 6.4); xử lý tự động phải được thông báo, giải thích nguyên tắc và cho phép từ chối (NĐ 356
-  Điều 10.3) `[CẦN LUẬT SƯ XÁC NHẬN]` mức áp dụng.
+  Điều 10.3) `[CẦN XÁC NHẬN]` mức áp dụng.
 - Các ô `[…]` do chủ sở hữu điền. Danh sách nhà cung cấp phải khớp `processors-dpa.md`.
 - Văn bản mô tả trạng thái **đích**, chưa đúng với hệ thống hôm nay. Chỉ công bố khi các điều sau đã thật:
   (1) app chặn ghi/gửi sức khỏe khi chưa có đồng ý `health_data` (A.2, A.3); (2) mọi luồng gửi AI đều qua
@@ -69,7 +69,7 @@ Chúng tôi không bán dữ liệu cá nhân.
 - Nội dung sức khỏe chỉ được đưa vào AI khi Anh/Chị đã đồng ý cả mục `health_data` và `ai_processing`.
 - Chúng tôi chọn dịch vụ AI cam kết không dùng dữ liệu của khách hàng doanh nghiệp để huấn luyện mô hình.
 - Anh/Chị có quyền từ chối việc xử lý bằng AI; khi đó nhân viên sẽ hỗ trợ trực tiếp.
-- `[CẦN LUẬT SƯ XÁC NHẬN]` mô tả nguyên tắc hoạt động của thuật toán theo NĐ 356 Điều 10.3.
+- `[CẦN XÁC NHẬN]` mô tả nguyên tắc hoạt động của thuật toán theo NĐ 356 Điều 10.3.
 
 ### 5. Chúng tôi chia sẻ dữ liệu với ai
 
@@ -128,7 +128,7 @@ Khi có sự cố ảnh hưởng tới Anh/Chị, chúng tôi báo cơ quan có 
 
 ### 9. Trẻ em
 
-Dịch vụ dành cho người từ đủ 18 tuổi `[CẦN LUẬT SƯ XÁC NHẬN — LMS/học viên]`. Nếu Anh/Chị biết chúng tôi đang
+Dịch vụ dành cho người từ đủ 18 tuổi `[CẦN XÁC NHẬN — LMS/học viên]`. Nếu Anh/Chị biết chúng tôi đang
 giữ dữ liệu của trẻ em mà chưa có đồng ý hợp lệ, vui lòng báo để chúng tôi xóa.
 
 ### 10. Thay đổi chính sách
@@ -145,7 +145,7 @@ Anh/Chị và xin lại đồng ý nếu cần.
 | Dữ liệu | Hồ sơ nhân sự, số căn cước, mã số thuế, số BHXH, tài khoản ngân hàng, lương, người phụ thuộc, nghỉ phép (có thể có thông tin sức khỏe), tai nạn lao động; chấm công bằng khuôn mặt (dữ liệu sinh trắc học, lưu dạng mã hóa), ảnh chụp, vị trí GPS và IP khi chấm công; ghi âm và bản chép lời cuộc họp; tài khoản, nhật ký đăng nhập; ứng viên: hồ sơ, kết quả DISC, phỏng vấn |
 | Mục đích (`employment`, `meeting_recording`, `ai_processing`) | Quản lý lao động, tính và trả lương, thuế, BHXH, chấm công, đánh giá; ghi biên bản họp; trợ lý AI nội bộ |
 | Giám sát | Chấm công dùng khuôn mặt, GPS, IP; cuộc họp có thể được ghi âm khi có thông báo trước. Anh/Chị được biết rõ các biện pháp này trước khi áp dụng |
-| Dữ liệu nhạy cảm | Khuôn mặt, vị trí, sức khỏe — xin đồng ý riêng `[CẦN LUẬT SƯ XÁC NHẬN]` |
+| Dữ liệu nhạy cảm | Khuôn mặt, vị trí, sức khỏe — xin đồng ý riêng `[CẦN XÁC NHẬN]` |
 | Bên nhận | Như mục A.5 (máy chủ, AI, email); cơ quan thuế, BHXH; ngân hàng chi lương |
 | Lưu | Trong thời gian làm việc. Ảnh chấm công 90 ngày; vị trí, IP chấm công 12 tháng; dữ liệu khuôn mặt xóa trong 30 ngày sau khi nghỉ; giữ chứng từ lương, thuế, BHXH theo luật (ít nhất 10 năm cho chứng từ kế toán). Ứng viên không trúng tuyển: xóa sau 30 ngày, trừ khi đồng ý lưu 12 tháng (đề xuất — `retention-schedule.md` R12–R14) |
 | Quyền, liên hệ | Như mục A.7; đầu mối `[…]` |

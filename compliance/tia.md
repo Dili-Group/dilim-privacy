@@ -1,13 +1,13 @@
-> **BẢN NHÁP — chờ luật sư duyệt.** Chưa có giá trị pháp lý. Cập nhật: 2026-11-19.
+> **BẢN SOẠN SẴN — không qua luật sư** (chủ sở hữu quyết định 2026-11-20). Chưa có giá trị pháp lý cho tới khi ký. Điền các ô `[…]`, tự đối chiếu Công báo và xử lý các điểm `[CẦN XÁC NHẬN]` trước khi ký, nộp hoặc công bố. Bản Word/PDF: thư mục `export/` (README §6).
 
-# Hồ sơ đánh giá tác động chuyển dữ liệu cá nhân xuyên biên giới (TIA) — bản nháp (issue #14)
+# Hồ sơ đánh giá tác động chuyển dữ liệu cá nhân xuyên biên giới (TIA) — bản soạn sẵn (issue #14)
 
 ## 0. Khung pháp lý
 
 | Điểm | Quy định | Căn cứ |
 |---|---|---|
 | Thế nào là chuyển xuyên biên giới | (a) chuyển dữ liệu lưu tại VN ra nơi lưu ở nước ngoài; (b) tổ chức VN chuyển cho tổ chức/cá nhân nước ngoài; (c) **dùng nền tảng ở ngoài lãnh thổ VN để xử lý dữ liệu thu thập tại VN**; lưu trên dịch vụ đám mây của nhà cung cấp nước ngoài | Luật 91/2025 Điều 20.1; NĐ 356 Điều 17.1(a) |
-| Áp dụng cho DiLiM | Toàn bộ hạ tầng (DigitalOcean, Cloudflare) và mọi API AI đều ở nước ngoài ⇒ **mọi luồng là chuyển xuyên biên giới**. `[CẦN LUẬT SƯ XÁC NHẬN]` gọi API AI (gửi prompt, nhận kết quả) thuộc Điều 20.1(c) — bản nháp giả định **có** | |
+| Áp dụng cho DiLiM | Toàn bộ hạ tầng (DigitalOcean, Cloudflare) và mọi API AI đều ở nước ngoài ⇒ **mọi luồng là chuyển xuyên biên giới**. `[CẦN XÁC NHẬN]` gọi API AI (gửi prompt, nhận kết quả) thuộc Điều 20.1(c) — hồ sơ này giả định **có** | |
 | Hồ sơ | Báo cáo **Mẫu số 09** + bản sao hợp đồng chuyển + chính sách nội bộ; văn bản gửi kèm **Mẫu 01a** | NĐ 356 Điều 18.2–3; Điều 18 (sửa bởi NĐ 392/2026 Điều 43) |
 | Thời hạn | Gửi 01 bản chính trong 60 ngày kể từ ngày đầu chuyển; 01 lần cho suốt thời gian hoạt động, cập nhật theo Điều 22; kết quả trong 11 ngày làm việc; bổ sung trong 30 ngày | Luật Điều 20.2–3; NĐ 392 Điều 43 |
 | Miễn trừ | Lưu dữ liệu **người lao động của chính tổ chức** trên dịch vụ điện toán đám mây (Luật Điều 20.6(b)); quản lý nhân sự xuyên biên giới theo nội quy, thỏa ước (NĐ 356 Điều 17.3(d)). **Không có miễn trừ cho doanh nghiệp nhỏ** (Luật Điều 38.2–3 không nhắc Điều 20) | |
@@ -15,7 +15,7 @@
 | Chế tài | Không lập/nộp/hoàn thiện/cập nhật TIA: 30–50 triệu (NĐ 330 Điều 56.1); không có hợp đồng chuyển, không đồng ý/thông báo việc chuyển, bảo mật không đủ: 50–100 triệu (56.2); gây lộ dữ liệu của 10.000–100.000 / 100.000–1 triệu / ≥ 1 triệu công dân: 1–2% / 2–3% / 3–5% doanh thu tại VN (56.3–4); trần chung 5% doanh thu năm trước cho vi phạm chuyển xuyên biên giới (Luật Điều 8; NĐ 330 Điều 7.4) | |
 
 **Dữ liệu nhân viên.** Miễn trừ Điều 20.6(b) nói về "lưu trữ" trên đám mây. Gửi audio họp, ảnh KPI, câu hỏi
-nhân viên tới AI nước ngoài là xử lý, không chỉ lưu ⇒ bản nháp **đưa vào TIA**. `[CẦN LUẬT SƯ XÁC NHẬN]`.
+nhân viên tới AI nước ngoài là xử lý, không chỉ lưu ⇒ hồ sơ này **đưa vào TIA**. `[CẦN XÁC NHẬN]`.
 
 **Biện pháp chung cho mọi luồng** (NĐ 356 Điều 7.2, 12.4): mã hóa khi truyền (TLS) và khi lưu; che
 định danh bằng `@dili-group/privacy` `maskForAI` trước AI (không làm dữ liệu thành ẩn danh — README gói);
@@ -60,7 +60,7 @@ Ngày kiểm tra điều khoản: 2026-11-19. Điều khoản có thể thay đ�
 | Lưu, huấn luyện | Chính sách nêu dùng dữ liệu đầu vào để huấn luyện và cho quyền từ chối; lưu "khi còn tài khoản". Chưa xác minh được điều khoản riêng cho API — **UNVERIFIED** |
 | DPA | Không tìm thấy DPA |
 | Rủi ro | **Cao**: không DPA, có thể huấn luyện, pháp luật nước nhận khác biệt lớn |
-| Biện pháp | Đề xuất: không gửi dữ liệu khách/sức khỏe tới DeepSeek; chuyển LLM chính sang nhà cung cấp có DPA và cam kết không huấn luyện, hoặc chỉ dùng DeepSeek cho nội dung không có DLCN. `[CẦN LUẬT SƯ XÁC NHẬN]` có được tiếp tục dùng không |
+| Biện pháp | Đề xuất: không gửi dữ liệu khách/sức khỏe tới DeepSeek; chuyển LLM chính sang nhà cung cấp có DPA và cam kết không huấn luyện, hoặc chỉ dùng DeepSeek cho nội dung không có DLCN. `[CẦN XÁC NHẬN]` có được tiếp tục dùng không |
 
 ### 1.4 Voyage AI (MongoDB)
 
@@ -128,7 +128,7 @@ Ngày kiểm tra điều khoản: 2026-11-19. Điều khoản có thể thay đ�
 | Mục | Nội dung |
 |---|---|
 | App, luồng | CRM (SĐT băm, sự kiện mua, fbp/fbc), linh-ai-os (CAPI cho lead tim mạch) |
-| Rủi ro | SĐT băm vẫn là DLCN; sự kiện gắn với lead tim mạch có thể suy ra sức khỏe; quảng cáo theo hành vi cần đồng ý (Luật Điều 28.8) `[CẦN LUẬT SƯ XÁC NHẬN]` mức đồng ý. CRM đã có cổng chặn thuật ngữ sức khỏe (`docs/meta-capi.md`) |
+| Rủi ro | SĐT băm vẫn là DLCN; sự kiện gắn với lead tim mạch có thể suy ra sức khỏe; quảng cáo theo hành vi cần đồng ý (Luật Điều 28.8) `[CẦN XÁC NHẬN]` mức đồng ý. CRM đã có cổng chặn thuật ngữ sức khỏe (`docs/meta-capi.md`) |
 | Điều khoản | Chưa rà Meta Business Tools Terms/Data Processing Terms — hành động |
 | Biện pháp | Chỉ gửi khi có đồng ý `marketing` + `cross_border_transfer`; không gửi sự kiện từ luồng sức khỏe |
 
@@ -143,7 +143,7 @@ Ngày kiểm tra điều khoản: 2026-11-19. Điều khoản có thể thay đ�
 | Forge (storage + LLM) | DISC lưu PDF, LLM chưa cấu hình prd | Nhà cung cấp và region **chưa xác định** — hành động |
 | Doppler | Secret (không phải DLCN) | [DPA](https://www.doppler.com/legal/dpa) tự động; ghi để đầy đủ |
 | GitHub | Mã nguồn (không có DLCN theo quy tắc) | [GitHub DPA](https://github.com/customer-terms/github-data-protection-agreement) áp dụng gói Team/Enterprise; gói Free **UNVERIFIED** |
-| Zalo (VNG) | Kênh Zalo Agent OS, linh-ai-os bot, ZNS qua Portal | Pháp nhân VN; nơi lưu **không công bố** ([điều khoản](https://zalo.vn/dieukhoan/)); không có DPA cho nhà phát triển. Nếu dữ liệu lưu tại VN thì không phải chuyển xuyên biên giới `[CẦN LUẬT SƯ XÁC NHẬN]`. `zca-js` vi phạm Điều 4.4, 4.7 điều khoản Zalo — xem `processors-dpa.md` |
+| Zalo (VNG) | Kênh Zalo Agent OS, linh-ai-os bot, ZNS qua Portal | Pháp nhân VN; nơi lưu **không công bố** ([điều khoản](https://zalo.vn/dieukhoan/)); không có DPA cho nhà phát triển. Nếu dữ liệu lưu tại VN thì không phải chuyển xuyên biên giới `[CẦN XÁC NHẬN]`. `zca-js` vi phạm Điều 4.4, 4.7 điều khoản Zalo — xem `processors-dpa.md` |
 | Pancake | Hộp thư Fanpage CRM | Pháp nhân, region chưa xác định — hành động |
 
 ## 2. Nội dung báo cáo Mẫu số 09 (NĐ 356 Điều 18.3) — ánh xạ
