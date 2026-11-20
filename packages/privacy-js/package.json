@@ -1,6 +1,6 @@
 {
   "name": "@dili-group/privacy",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "PII masking before AI calls, phone normalisation and data classes shared by DiLiM apps",
   "license": "UNLICENSED",
   "repository": {

@@ -54,7 +54,10 @@ service keeps the list). Headers:
   window. The **service** rejects a signature it has already accepted (401 `PRIVACY_AUTH`): it stores the
   SHA-256 of each accepted signature for 600 s. That matters for consent, where a replayed `grant` could undo a
   later `withdraw`; the check is additionally ordered by `occurred_at`, not arrival time. App endpoints need no
-  replay store: lookup/export are read-only over TLS and erase is idempotent (§4).
+  replay store: lookup/export are read-only over TLS and erase is idempotent (§4). For the same reason the
+  service's read-only `POST /v1/consents/check` skips the replay store: the signature has no nonce, so two
+  identical checks within one second are byte-identical and must both succeed.
+- Bodies are taken as sent: a `Content-Encoding` (gzip, deflate) is refused, never inflated before auth.
 
 ## 4. App endpoints (each app implements)
 
@@ -129,7 +132,9 @@ Adding a purpose = a new package version; an app never invents one.
 
   `action`: `grant` | `withdraw`. `notice_version`: version of the privacy notice the person saw (#19).
   `source`: free label of the UI/channel (no PII). → 201 `{ "id": "…" }`. Events are never updated or deleted
-  (an erase request deletes the subject's events and keeps one tombstone with the subject key removed — see §6).
+  (an erase request deletes the subject's events; the DSAR request keeps only their count as the tombstone —
+  see §6). An `occurred_at` more than 5 minutes in the future is rejected (400): it would outrank every later
+  event.
 
 - `POST /v1/consents/check` — current state per purpose (latest event wins; no event ⇒ not granted):
 
@@ -152,12 +157,20 @@ Adding a purpose = a new package version; an app never invents one.
 
 - Operator API (bearer `PRIVACY_ADMIN_TOKEN`, separate from app secrets):
   - `POST /v1/dsar` `{ "type": "lookup"|"export"|"erase", "subject": {…}, "apps": ["crm", …]?, "dry_run": bool? }`
-    → 201 `{ "id", "status": "pending", "due_at" }`. Default apps = all registered and enabled.
+    → 201 `{ "id", "status": "pending", "due_at" }`. Default apps = all registered and enabled. With no app
+    to call, the status is `done` at once and the identifiers are not stored.
   - `GET /v1/dsar/:id` → status per app (`pending` / `done` / `failed` + attempts), counts, `due_at`.
   - `GET /v1/dsar/:id/export` → the merged export bundle (only for `export`, only while the request is open;
-    the bundle is deleted when the request is closed).
-- `due_at` = created + `PRIVACY_DSAR_DUE_DAYS` (config; the legal value comes from `compliance/`).
-- An `erase` also deletes the subject's consent events in the service.
+    the bundle is deleted when the request is closed). 409 `PRIVACY_NOT_READY` while an app is still pending.
+  - `POST /v1/dsar/:id/close` → wipes the stored identifiers and export bundle; the request row stays as the
+    audit record. Unknown id ⇒ 404 `PRIVACY_NOT_FOUND`.
+- Registered apps: `PRIVACY_APPS` = `[{ "id": "crm", "base_url": "https://…" }, …]`. One app id may list several
+  endpoints with `"base_urls": [ … ]` (mini-apps = several Workers, one secret): the service calls each URL and
+  merges the answers per app (lookup `found` = any, categories / erase results / export categories
+  concatenated).
+- `due_at` = created + `PRIVACY_DSAR_DUE_DAYS_LOOKUP` / `_EXPORT` / `_ERASE` (config, calendar days; drafts
+  10 / 10 / 20 from `compliance/`). `GET` flags `overdue` while the request is still open.
+- An `erase` also deletes the subject's consent events in the service (`dry_run`: counts only).
 - Audit: every DSAR and every app call is logged with `request_id`, app, status and counts — never the
   identifiers or exported records.
 
