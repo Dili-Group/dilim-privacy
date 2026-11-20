@@ -22,6 +22,7 @@ const OUT = path.join(__dirname, 'docx');
 const YEAR = '2026';
 const COMPANY = 'Công ty cổ phần DiLi Supplement';
 const PLACE = 'TP. Hồ Chí Minh';
+const ABBR = 'DILI'; // ký hiệu viết tắt của công ty trong số văn bản
 const SIGNER = 'Đặng Thị Trà My'; // Giám đốc, người đại diện theo pháp luật
 const FONT = 'Times New Roman';
 const MONO = 'Courier New';
@@ -250,7 +251,7 @@ function headerBlock(doc, tw) {
       ],
     ],
     [
-      [centered([t('Số: …/', { size: 26 }), t(`${doc.abbr}-`, { size: 26 }), ...ph('[VIẾT TẮT]', { size: 26 })], { before: 120 })],
+      [centered([t('Số: …/', { size: 26 }), t(`${doc.abbr}-${ABBR}`, { size: 26 })], { before: 120 })],
       [centered([t(`${PLACE}, ngày … tháng … năm ${YEAR}`, { italics: true })], { before: 120 })],
     ],
   ]);
@@ -447,7 +448,7 @@ function decisionBody(doc, md, ctx, tw) {
     new Paragraph({ children: [new PageBreak()] }),
     centered([t(`PHỤ LỤC ${no}`, { bold: true })]),
     centered([t(title, { bold: true })]),
-    centered([t('(Kèm theo Quyết định số …/QĐ-', { italics: true }), ...ph('[VIẾT TẮT]', { italics: true }),
+    centered([t(`(Kèm theo Quyết định số …/QĐ-${ABBR}`, { italics: true }),
       t(` ngày … tháng … năm ${YEAR} của Giám đốc ${COMPANY}`, { italics: true }),
       t(')', { italics: true })]),
     rule(2000, tw, { after: 240 }),

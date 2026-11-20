@@ -144,8 +144,9 @@ TIA (văn bản 05)"); bỏ số issue; `§` thành "mục"; ngày theo dd/mm/yy
 vàng: điền hoặc xử lý rồi bỏ tô màu trước khi ký.
 
 **Đã điền sẵn** (chủ sở hữu cung cấp 20/11/2026, hằng số trong `build.cjs`): bên kiểm soát Công ty cổ phần
-DiLi Supplement, MST 0317563019, địa chỉ trụ sở, điện thoại liên hệ 0967 752 941; người ký: Giám đốc Đặng Thị Trà My; địa danh TP. Hồ Chí Minh. **Trước khi dùng:** điền ký hiệu
-viết tắt của công ty, số văn bản, ngày ký và các ô tô vàng còn lại (DPO, email…). Văn bản 04 và 05 là nội dung báo cáo; khi nộp A05 phải chuyển vào đúng **Mẫu số 10** (kèm Mẫu 02a)
+DiLi Supplement, MST 0317563019, địa chỉ trụ sở, điện thoại liên hệ 0967 752 941; người ký: Giám đốc Đặng Thị Trà My; địa danh TP. Hồ Chí Minh;
+ký hiệu viết tắt trong số văn bản
+`DILI` (vd. `…/QĐ-DILI`). **Trước khi dùng:** điền số văn bản, ngày ký và các ô tô vàng còn lại (DPO, email…). Văn bản 04 và 05 là nội dung báo cáo; khi nộp A05 phải chuyển vào đúng **Mẫu số 10** (kèm Mẫu 02a)
 và **Mẫu số 09** (kèm Mẫu 01a) của NĐ 356/2025 (sửa bởi NĐ 392/2026).
 
 **Xuất lại** (WSL, máy có Microsoft Word):

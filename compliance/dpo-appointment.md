@@ -42,7 +42,7 @@ cần do đơn vị nào cấp.
 
 ```text
 CÔNG TY CỔ PHẦN DILI SUPPLEMENT                 CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM
-Số: …/QĐ-[…]                                         Độc lập – Tự do – Hạnh phúc
+Số: …/QĐ-DILI                                        Độc lập – Tự do – Hạnh phúc
                                                     TP. Hồ Chí Minh, ngày … tháng … năm …
 
                                QUYẾT ĐỊNH
