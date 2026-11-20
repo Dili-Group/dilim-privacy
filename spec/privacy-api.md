@@ -159,11 +159,18 @@ Adding a purpose = a new package version; an app never invents one.
   - `POST /v1/dsar` `{ "type": "lookup"|"export"|"erase", "subject": {…}, "apps": ["crm", …]?, "dry_run": bool? }`
     → 201 `{ "id", "status": "pending", "due_at" }`. Default apps = all registered and enabled. With no app
     to call, the status is `done` at once and the identifiers are not stored.
-  - `GET /v1/dsar/:id` → status per app (`pending` / `done` / `failed` + attempts), counts, `due_at`.
+  - `GET /v1/dsar/:id` → status per app (`pending` / `done` / `failed` / `abandoned` + attempts), counts, `due_at`.
   - `GET /v1/dsar/:id/export` → the merged export bundle (only for `export`, only while the request is open;
     the bundle is deleted when the request is closed). 409 `PRIVACY_NOT_READY` while an app is still pending.
+  - `POST /v1/dsar/:id/retry` → re-queues every `failed` call of an open request (`pending`, attempts reset,
+    due now, error cleared) and sets the request back to `pending` → 200 `{ "id", "status", "requeued" }`.
+    Nothing failed ⇒ 200 with `requeued: 0`, no change. Closed request ⇒ 409 `PRIVACY_NOT_READY`.
   - `POST /v1/dsar/:id/close` → wipes the stored identifiers and export bundle; the request row stays as the
-    audit record. Unknown id ⇒ 404 `PRIVACY_NOT_FOUND`.
+    audit record. Unknown id ⇒ 404 `PRIVACY_NOT_FOUND`. Idempotent.
+    - `erase` with any app call not `done` (pending or failed) ⇒ 409 `PRIVACY_NOT_READY`, nothing changes: an
+      erase is never silently abandoned. Wait for the calls, or `retry` the failed ones, then close.
+    - `lookup` / `export`: always allowed; every call still `pending` becomes `abandoned` (never called
+      afterwards, shown by `GET`), `failed` calls stay `failed`.
 - Registered apps: `PRIVACY_APPS` = `[{ "id": "crm", "base_url": "https://…" }, …]`. One app id may list several
   endpoints with `"base_urls": [ … ]` (mini-apps = several Workers, one secret): the service calls each URL and
   merges the answers per app (lookup `found` = any, categories / erase results / export categories

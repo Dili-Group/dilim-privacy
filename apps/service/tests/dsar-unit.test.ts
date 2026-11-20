@@ -96,6 +96,14 @@ describe("mergeAppStatuses", () => {
       { app: "disc", status: "pending", endpoints: 2, attempts: 2, last_error_code: "http_500", found: false, categories: [] },
     ]);
   });
+
+  it("keeps failed visible above abandoned, and reports abandoned above done", () => {
+    const merged = mergeAppStatuses("lookup", [row("disc", "failed", null, 3), row("disc", "abandoned", null, 0)]);
+    expect(merged.map((m) => m.status)).toEqual(["failed"]);
+    expect(mergeAppStatuses("lookup", [row("crm", "done", null), row("crm", "abandoned", null, 0)]).map((m) => m.status)).toEqual([
+      "abandoned",
+    ]);
+  });
 });
 
 describe("mergeExports", () => {

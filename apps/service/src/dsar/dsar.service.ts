@@ -4,7 +4,7 @@
 import { randomUUID } from "node:crypto";
 import { Inject, Injectable, Logger } from "@nestjs/common";
 import type { PrivacyAppId } from "@dili-group/privacy";
-import { and, arrayOverlaps, asc, eq, ne } from "drizzle-orm";
+import { and, arrayOverlaps, asc, eq, ne, sql } from "drizzle-orm";
 import type { Config } from "../config.js";
 import { Database } from "../db/database.js";
 import { consentEvents, dsarAppCalls, dsarExports, dsarRequests } from "../db/schema.js";
@@ -150,19 +150,62 @@ export class DsarService {
     };
   }
 
-  /** Wipes the identifiers and any export payload; the request row stays as the audit record. Idempotent. */
+  /**
+   * Wipes the identifiers and any export payload; the request row stays as the audit record. Idempotent.
+   * An erase with a call not `done` is refused (409): it must not be silently abandoned. For lookup/export the
+   * calls still `pending` are marked `abandoned` so they never look pending after the close.
+   */
   async close(id: string): Promise<{ id: string; status: "closed" }> {
     await this.find(id);
-    const removed = await this.database.db.transaction(async (tx) => {
-      await tx
-        .update(dsarRequests)
-        .set({ status: "closed", closedAt: new Date(), subjectEnc: null })
-        .where(and(eq(dsarRequests.id, id), ne(dsarRequests.status, "closed")));
-      const rows = await tx.delete(dsarExports).where(eq(dsarExports.requestId, id)).returning({ id: dsarExports.callId });
-      return rows.length;
+    const counts = await this.database.db.transaction(async (tx) => {
+      // Same lock as the worker's finish(): a result cannot land between the check and the update.
+      const [request] = await tx
+        .select({ type: dsarRequests.type, status: dsarRequests.status })
+        .from(dsarRequests)
+        .where(eq(dsarRequests.id, id))
+        .for("update");
+      if (request === undefined) throw notFound();
+      if (request.status === "closed") return { abandoned: 0, exports: 0 };
+      if (request.type === "erase") {
+        const [notDone] = await tx
+          .select({ id: dsarAppCalls.id })
+          .from(dsarAppCalls)
+          .where(and(eq(dsarAppCalls.requestId, id), ne(dsarAppCalls.status, "done")))
+          .limit(1);
+        if (notDone !== undefined) throw notReady();
+      }
+      const abandoned = await tx
+        .update(dsarAppCalls)
+        .set({ status: "abandoned", updatedAt: sql`now()` })
+        .where(and(eq(dsarAppCalls.requestId, id), eq(dsarAppCalls.status, "pending")))
+        .returning({ id: dsarAppCalls.id });
+      await tx.update(dsarRequests).set({ status: "closed", closedAt: new Date(), subjectEnc: null }).where(eq(dsarRequests.id, id));
+      const exports = await tx.delete(dsarExports).where(eq(dsarExports.requestId, id)).returning({ id: dsarExports.callId });
+      return { abandoned: abandoned.length, exports: exports.length };
     });
-    this.logger.log(`dsar closed id=${id} exports_deleted=${removed}`);
+    this.logger.log(`dsar closed id=${id} calls_abandoned=${counts.abandoned} exports_deleted=${counts.exports}`);
     return { id, status: "closed" };
+  }
+
+  /** Re-queues every `failed` call of an open request (fresh attempts, due now). Idempotent; 409 once closed. */
+  async retry(id: string): Promise<{ id: string; status: string; requeued: number }> {
+    await this.find(id);
+    const out = await this.database.db.transaction(async (tx) => {
+      // Same lock as close() and the worker's finish().
+      const [request] = await tx.select({ status: dsarRequests.status }).from(dsarRequests).where(eq(dsarRequests.id, id)).for("update");
+      if (request === undefined) throw notFound();
+      if (request.status === "closed") throw notReady();
+      const rows = await tx
+        .update(dsarAppCalls)
+        .set({ status: "pending", attempts: 0, nextAttemptAt: sql`now()`, lastErrorCode: null, updatedAt: sql`now()` })
+        .where(and(eq(dsarAppCalls.requestId, id), eq(dsarAppCalls.status, "failed")))
+        .returning({ id: dsarAppCalls.id });
+      if (rows.length === 0) return { status: request.status, requeued: 0 };
+      await tx.update(dsarRequests).set({ status: "pending" }).where(eq(dsarRequests.id, id));
+      return { status: "pending", requeued: rows.length };
+    });
+    this.logger.log(`dsar retry id=${id} calls_requeued=${out.requeued}`);
+    return { id, ...out };
   }
 
   private async find(id: string) {

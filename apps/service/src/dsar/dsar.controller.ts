@@ -46,6 +46,12 @@ export class DsarController {
     return this.dsar.exportBundle(requestId(id));
   }
 
+  @Post(":id/retry")
+  @HttpCode(200)
+  retry(@Param("id") id: string) {
+    return this.dsar.retry(requestId(id));
+  }
+
   @Post(":id/close")
   @HttpCode(200)
   close(@Param("id") id: string) {
