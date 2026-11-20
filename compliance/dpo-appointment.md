@@ -41,19 +41,19 @@ cần do đơn vị nào cấp.
 ## 3. Mẫu quyết định chỉ định
 
 ```text
-[TÊN CÔNG TY]                                   CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM
+CÔNG TY CỔ PHẦN DILI SUPPLEMENT                 CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM
 Số: …/QĐ-[…]                                         Độc lập – Tự do – Hạnh phúc
-                                                    […], ngày … tháng … năm …
+                                                    TP. Hồ Chí Minh, ngày … tháng … năm …
 
                                QUYẾT ĐỊNH
      Về việc chỉ định bộ phận, nhân sự bảo vệ dữ liệu cá nhân
 
-                         [CHỨC DANH NGƯỜI ĐẠI DIỆN] [TÊN CÔNG TY]
+                         GIÁM ĐỐC CÔNG TY CỔ PHẦN DILI SUPPLEMENT
 
 Căn cứ Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15;
 Căn cứ Nghị định số 356/2025/NĐ-CP quy định chi tiết một số điều và biện pháp thi hành Luật Bảo vệ dữ liệu
 cá nhân [`[CẦN XÁC NHẬN]` tên đầy đủ của Nghị định]; Nghị định số 392/2026/NĐ-CP;
-Căn cứ Điều lệ [TÊN CÔNG TY];
+Căn cứ Điều lệ Công ty cổ phần DiLi Supplement;
 Xét năng lực, kinh nghiệm của nhân sự được chỉ định,
 
                                 QUYẾT ĐỊNH:
@@ -63,7 +63,8 @@ Xét năng lực, kinh nghiệm của nhân sự được chỉ định,
      lĩnh vực … ].
   2. Bộ phận bảo vệ dữ liệu cá nhân gồm: [HỌ TÊN — vai trò: kỹ thuật], [HỌ TÊN — vai trò: nhân sự],
      [HỌ TÊN — vai trò: chăm sóc khách hàng].
-  3. Đầu mối liên hệ công bố: email [privacy@…], điện thoại [ … ], địa chỉ [ … ].
+  3. Đầu mối liên hệ công bố: email [privacy@…], điện thoại 0967 752 941, địa chỉ
+     50 đường số T21, Khu The Manhattan Glory — Dự án Khu dân cư và công viên Phước Thiện, Phường Long Bình, Thành phố Thủ Đức, Thành phố Hồ Chí Minh, Việt Nam.
 
 Điều 2. Nhiệm vụ (theo Điều 14 Nghị định 356/2025/NĐ-CP):
   a) Xây dựng, cập nhật chính sách, quy trình, biểu mẫu bảo vệ dữ liệu cá nhân;
@@ -88,8 +89,8 @@ liệu cá nhân trong [ … ] ngày kể từ ngày ký.
 Điều 5. Quyết định có hiệu lực từ ngày ký. [Các bộ phận liên quan] và người có tên tại Điều 1 chịu trách
 nhiệm thi hành.
 
-Nơi nhận:                                        [CHỨC DANH NGƯỜI ĐẠI DIỆN]
-- Như Điều 5;                                     (ký, ghi rõ họ tên, đóng dấu)
+Nơi nhận:                                        GIÁM ĐỐC
+- Như Điều 5;                                     (ký, đóng dấu) Đặng Thị Trà My
 - Lưu: VT, hồ sơ tuân thủ.
 ```
 

@@ -22,7 +22,7 @@ tiếp cho bên chưa từng nộp hồ sơ (Luật Điều 39.2 chỉ giữ hi�
 chữ, thời hạn 60 ngày đã qua ⇒ **nộp sớm nhất có thể**. `[CẦN XÁC NHẬN]` thực tiễn A05/Công an tỉnh với
 hồ sơ nộp muộn và nguy cơ buộc dừng xử lý.
 
-**Phạm vi hồ sơ.** Một hồ sơ cho bên kiểm soát `[TÊN PHÁP NHÂN]`, gồm hai nhóm xử lý: (I) dữ liệu khách
+**Phạm vi hồ sơ.** Một hồ sơ cho bên kiểm soát Công ty cổ phần DiLi Supplement, gồm hai nhóm xử lý: (I) dữ liệu khách
 hàng/khách tiềm năng/đại lý, có dữ liệu sức khỏe; (II) dữ liệu nhân viên/ứng viên. Nếu nhiều pháp nhân là bên
 kiểm soát, mỗi pháp nhân một hồ sơ `[CẦN XÁC NHẬN]`.
 
@@ -35,7 +35,7 @@ kiểm soát, mỗi pháp nhân một hồ sơ `[CẦN XÁC NHẬN]`.
 
 | Vai trò | Tổ chức | Ghi chú |
 |---|---|---|
-| Bên kiểm soát | `[TÊN PHÁP NHÂN]`, MST `[…]`, địa chỉ `[…]`, người đại diện `[…]` | |
+| Bên kiểm soát | Công ty cổ phần DiLi Supplement, MST 0317563019, địa chỉ 50 đường số T21, Khu The Manhattan Glory — Dự án Khu dân cư và công viên Phước Thiện, Phường Long Bình, Thành phố Thủ Đức, Thành phố Hồ Chí Minh, Việt Nam, người đại diện: bà Đặng Thị Trà My, Giám đốc | |
 | Bên xử lý (nước ngoài) | Anthropic, Google (Gemini, Drive/Workspace, OAuth), DeepSeek, Voyage AI, Cloudflare, DigitalOcean, OpenAI, ElevenLabs, AssemblyAI, Meta, Resend, Sentry, Doppler, GitHub, Supabase (tự host — không phải bên xử lý) | Chi tiết `processors-dpa.md` |
 | Bên xử lý/bên thứ ba (trong nước) | Zalo/VNG, Pancake, Portal DiLiM OS `[pháp nhân?]`, nhà cung cấp IP-risk, Imou | `[CẦN XÁC NHẬN]` vai trò từng bên |
 

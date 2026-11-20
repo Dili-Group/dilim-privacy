@@ -20,6 +20,9 @@ const {
 const SRC = path.resolve(__dirname, '..');
 const OUT = path.join(__dirname, 'docx');
 const YEAR = '2026';
+const COMPANY = 'Công ty cổ phần DiLi Supplement';
+const PLACE = 'TP. Hồ Chí Minh';
+const SIGNER = 'Đặng Thị Trà My'; // Giám đốc, người đại diện theo pháp luật
 const FONT = 'Times New Roman';
 const MONO = 'Courier New';
 
@@ -235,7 +238,7 @@ function headerBlock(doc, tw) {
   const motto = 3550; // ≈ width of "Độc lập - Tự do - Hạnh phúc" at 13 pt bold
   return layoutTable([left, right], [
     [
-      [centered(ph('[TÊN CÔNG TY]', { size: 26, bold: true })), rule(1300, lw, { after: 60 })],
+      [centered(ph(COMPANY.toUpperCase(), { size: 26, bold: true })), rule(1300, lw, { after: 60 })],
       [
         centered([t('CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM', { size: 24, bold: true })]),
         new Paragraph({
@@ -248,7 +251,7 @@ function headerBlock(doc, tw) {
     ],
     [
       [centered([t('Số: …/', { size: 26 }), t(`${doc.abbr}-`, { size: 26 }), ...ph('[VIẾT TẮT]', { size: 26 })], { before: 120 })],
-      [centered([...ph('[Địa danh]', { italics: true }), t(`, ngày … tháng … năm ${YEAR}`, { italics: true })], { before: 120 })],
+      [centered([t(`${PLACE}, ngày … tháng … năm ${YEAR}`, { italics: true })], { before: 120 })],
     ],
   ]);
 }
@@ -279,7 +282,7 @@ function signatureBlock(tw, recipients) {
     [
       centered([t('GIÁM ĐỐC', { bold: true })], { before: 240 }),
       ...Array.from({ length: 4 }, () => new Paragraph({ children: [t('')] })),
-      centered(ph('[Họ và tên]', { bold: true })),
+      centered([t(SIGNER, { bold: true })]),
     ],
   ]]);
 }
@@ -445,23 +448,23 @@ function decisionBody(doc, md, ctx, tw) {
     centered([t(`PHỤ LỤC ${no}`, { bold: true })]),
     centered([t(title, { bold: true })]),
     centered([t('(Kèm theo Quyết định số …/QĐ-', { italics: true }), ...ph('[VIẾT TẮT]', { italics: true }),
-      t(` ngày … tháng … năm ${YEAR} của Giám đốc `, { italics: true }), ...ph('[TÊN CÔNG TY]', { italics: true }),
+      t(` ngày … tháng … năm ${YEAR} của Giám đốc ${COMPANY}`, { italics: true }),
       t(')', { italics: true })]),
     rule(2000, tw, { after: 240 }),
   ];
   const can = (text) => p(ph(text, { italics: true }), { spacing: { after: 60, line: 240 } });
   return [
-    centered([t('GIÁM ĐỐC ', { bold: true }), ...ph('[TÊN CÔNG TY]', { bold: true })], { after: 240 }),
+    centered([t(`GIÁM ĐỐC ${COMPANY.toUpperCase()}`, { bold: true })], { after: 240 }),
     can('Căn cứ Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15;'),
     can('Căn cứ Nghị định số 356/2025/NĐ-CP ngày 31 tháng 12 năm 2025 của Chính phủ quy định chi tiết một số điều và biện pháp thi hành Luật Bảo vệ dữ liệu cá nhân [CẦN XÁC NHẬN tên đầy đủ của Nghị định];'),
     can('Căn cứ Nghị định số 392/2026/NĐ-CP ngày 20 tháng 10 năm 2026 của Chính phủ [CẦN XÁC NHẬN tên đầy đủ của Nghị định];'),
-    can('Căn cứ Điều lệ [TÊN CÔNG TY];'),
+    can(`Căn cứ Điều lệ ${COMPANY};`),
     can('Xét năng lực, kinh nghiệm của nhân sự được chỉ định,'),
     centered([t('QUYẾT ĐỊNH:', { bold: true })], { before: 240, after: 240 }),
     art(1, 'Chỉ định:'),
     item('1. Nhân sự bảo vệ dữ liệu cá nhân: Ông/Bà [HỌ TÊN], [CHỨC VỤ], trình độ [ … ], kinh nghiệm [ … năm, lĩnh vực … ].'),
     item('2. Bộ phận bảo vệ dữ liệu cá nhân gồm: [HỌ TÊN — vai trò: kỹ thuật], [HỌ TÊN — vai trò: nhân sự], [HỌ TÊN — vai trò: chăm sóc khách hàng].'),
-    item('3. Đầu mối liên hệ công bố: email [privacy@…], điện thoại [ … ], địa chỉ [ … ].'),
+    item('3. Đầu mối liên hệ công bố: email [privacy@…], điện thoại 0967 752 941, địa chỉ 50 đường số T21, Khu The Manhattan Glory — Dự án Khu dân cư và công viên Phước Thiện, Phường Long Bình, Thành phố Thủ Đức, Thành phố Hồ Chí Minh, Việt Nam.'),
     art(2, 'Nhiệm vụ (theo Điều 14 Nghị định số 356/2025/NĐ-CP):'),
     item('a) Xây dựng, cập nhật chính sách, quy trình, biểu mẫu bảo vệ dữ liệu cá nhân;'),
     item('b) Tiếp nhận, xử lý yêu cầu của chủ thể dữ liệu đúng thời hạn (phản hồi trong 02 ngày làm việc);'),

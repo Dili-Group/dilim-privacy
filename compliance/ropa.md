@@ -12,7 +12,7 @@ NĐ 356 Điều 20).
 
 | Mục | Nội dung |
 |---|---|
-| Bên kiểm soát dữ liệu | `[TÊN PHÁP NHÂN]`, MST `[…]`, địa chỉ `[…]` — **chủ sở hữu xác nhận** pháp nhân nào là bên kiểm soát cho từng app (một hay nhiều công ty trong nhóm). `[CẦN XÁC NHẬN]` quan hệ giữa các pháp nhân (bên kiểm soát chung hay bên xử lý cho nhau). |
+| Bên kiểm soát dữ liệu | Công ty cổ phần DiLi Supplement, MST 0317563019, địa chỉ 50 đường số T21, Khu The Manhattan Glory — Dự án Khu dân cư và công viên Phước Thiện, Phường Long Bình, Thành phố Thủ Đức, Thành phố Hồ Chí Minh, Việt Nam — **chủ sở hữu xác nhận** pháp nhân nào là bên kiểm soát cho từng app (một hay nhiều công ty trong nhóm). `[CẦN XÁC NHẬN]` quan hệ giữa các pháp nhân (bên kiểm soát chung hay bên xử lý cho nhau). |
 | Đầu mối bảo vệ DLCN | Xem `dpo-appointment.md` — `[HỌ TÊN]`, `[EMAIL]` |
 | Mã mục đích | Danh mục đóng `PURPOSES` trong `spec/privacy-api.md` §5.1: `customer_care`, `marketing`, `ai_processing`, `cross_border_transfer`, `health_data`, `employment`, `meeting_recording`. Hoạt động không có mã phù hợp ghi `—` kèm mô tả (đề xuất bổ sung mã ở mục 9). |
 | Lớp dữ liệu | `DATA_CLASSES` của `@dili-group/privacy`: **D2** DLCN của chính chủ thể · **D3** nhạy cảm (sức khỏe, CCCD, ngân hàng, lương, sinh trắc học). D3 nội bộ rộng hơn danh mục pháp lý NĐ 356 Điều 4.1 (xem `sensitive-data-inventory.md` §1). |

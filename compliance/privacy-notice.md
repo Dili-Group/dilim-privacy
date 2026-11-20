@@ -30,10 +30,10 @@ Ghi chú cho người triển khai (không hiển thị cho người dùng):
 
 ### 1. Chúng tôi là ai
 
-`[TÊN CÔNG TY]` (gọi là "DiLiM"), MST `[…]`, địa chỉ `[…]`, là bên kiểm soát dữ liệu cá nhân của Anh/Chị khi
+Công ty cổ phần DiLi Supplement (gọi là "DiLiM"), MST 0317563019, địa chỉ 50 đường số T21, Khu The Manhattan Glory — Dự án Khu dân cư và công viên Phước Thiện, Phường Long Bình, Thành phố Thủ Đức, Thành phố Hồ Chí Minh, Việt Nam, là bên kiểm soát dữ liệu cá nhân của Anh/Chị khi
 Anh/Chị mua hàng, nhắn tin, điền biểu mẫu hoặc dùng các ứng dụng của DiLiM.
 
-Đầu mối bảo vệ dữ liệu cá nhân: `[HỌ TÊN / BỘ PHẬN]`, email `[privacy@…]`, điện thoại `[…]`.
+Đầu mối bảo vệ dữ liệu cá nhân: `[HỌ TÊN / BỘ PHẬN]`, email `[privacy@…]`, điện thoại 0967 752 941.
 
 ### 2. Dữ liệu chúng tôi thu thập
 
