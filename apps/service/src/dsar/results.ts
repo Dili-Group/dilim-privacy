@@ -87,7 +87,7 @@ export function parseAnswer(
   return { ok: true, counts: { dry_run: answer.dry_run, results: answer.results } };
 }
 
-export type CallStatus = "pending" | "done" | "failed";
+export type CallStatus = "pending" | "done" | "failed" | "abandoned";
 
 export interface CallRow {
   readonly app: string;
@@ -135,10 +135,11 @@ export function mergeAppStatuses(type: DsarType, calls: readonly CallRow[]): App
   });
 }
 
-/** Pending while any call is pending, then failed if any failed, otherwise done. */
+/** Pending while any call is pending, then failed if any failed (never hidden), then abandoned (closed unanswered), otherwise done. */
 export function mergeStatus(statuses: readonly CallStatus[]): CallStatus {
   if (statuses.includes("pending")) return "pending";
   if (statuses.includes("failed")) return "failed";
+  if (statuses.includes("abandoned")) return "abandoned";
   return "done";
 }
 

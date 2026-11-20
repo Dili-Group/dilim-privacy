@@ -1,6 +1,6 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { sql } from "drizzle-orm";
-import { consentEvents, dsarExports, dsarRequests } from "../src/db/schema.js";
+import { consentEvents, dsarAppCalls, dsarExports, dsarRequests } from "../src/db/schema.js";
 import {
   ADMIN_TOKEN,
   admin,
@@ -296,6 +296,71 @@ describe.skipIf(!hasDb)("DSAR orchestration (DB + fake apps)", () => {
     await admin(svc.url, "POST", `/v1/dsar/${body.id}/close`);
     expect(await svc.worker.tick()).toBe(0);
     expect(crm.calls).toHaveLength(0);
+  });
+
+  it("close on a lookup with pending calls marks them abandoned and never calls the apps", async () => {
+    const { body } = await create({ type: "lookup", subject: { phone: PHONE }, apps: ["crm", "disc"] });
+    // One answered call, one still pending: only the pending one is abandoned.
+    await svc.db.execute(sql`update dsar_app_calls set status = 'done', result_counts = '{"found":false,"categories":[]}' where app = 'crm'`);
+    expect((await admin(svc.url, "POST", `/v1/dsar/${body.id}/close`)).body).toEqual({ id: body.id, status: "closed" });
+
+    const statuses = await svc.db.select({ app: dsarAppCalls.app, status: dsarAppCalls.status }).from(dsarAppCalls);
+    expect(statuses.sort((a, b) => a.app.localeCompare(b.app))).toEqual([
+      { app: "crm", status: "done" },
+      { app: "disc", status: "abandoned" },
+    ]);
+    const view = (await admin(svc.url, "GET", `/v1/dsar/${body.id}`)).body;
+    expect(view).toMatchObject({ status: "closed", overdue: false });
+    expect(view.apps?.map((a) => [a.app, a.status])).toEqual([
+      ["crm", "done"],
+      ["disc", "abandoned"],
+    ]);
+    const [row] = await svc.db.select().from(dsarRequests);
+    expect(row).toMatchObject({ status: "closed", subjectEnc: null });
+    expect(await svc.worker.tick()).toBe(0);
+    expect(disc.calls).toHaveLength(0);
+    // Repeated close stays idempotent and leaves the audit state alone.
+    expect((await admin(svc.url, "POST", `/v1/dsar/${body.id}/close`)).status).toBe(200);
+    expect((await svc.db.select({ status: dsarAppCalls.status }).from(dsarAppCalls)).map((c) => c.status).sort()).toEqual([
+      "abandoned",
+      "done",
+    ]);
+  });
+
+  it("close on an export keeps failed calls failed and abandons the pending ones", async () => {
+    const { body } = await create({ type: "export", subject: { phone: PHONE }, apps: ["crm", "disc"] });
+    await svc.db.execute(sql`update dsar_app_calls set status = 'failed' where app = 'crm'`);
+    expect((await admin(svc.url, "POST", `/v1/dsar/${body.id}/close`)).status).toBe(200);
+    const statuses = await svc.db.select({ app: dsarAppCalls.app, status: dsarAppCalls.status }).from(dsarAppCalls);
+    expect(statuses.sort((a, b) => a.app.localeCompare(b.app))).toEqual([
+      { app: "crm", status: "failed" },
+      { app: "disc", status: "abandoned" },
+    ]);
+  });
+
+  it("refuses to close an erase while a call is not done, and closes it once all are", async () => {
+    const { body } = await create({ type: "erase", subject: { phone: PHONE }, apps: ["crm", "disc"] });
+    expect(await admin(svc.url, "POST", `/v1/dsar/${body.id}/close`)).toEqual({
+      status: 409,
+      body: { error: "PRIVACY_NOT_READY" },
+    });
+    // Nothing changed: still open, identifiers kept, calls still pending for the worker.
+    const [row] = await svc.db.select().from(dsarRequests);
+    expect(row?.status).toBe("pending");
+    expect(row?.subjectEnc).not.toBeNull();
+    expect((await svc.db.select({ status: dsarAppCalls.status }).from(dsarAppCalls)).map((c) => c.status)).toEqual([
+      "pending",
+      "pending",
+    ]);
+
+    // A failed call is not done either: the erase stays open.
+    await svc.db.execute(sql`update dsar_app_calls set status = 'done' where app = 'crm'`);
+    await svc.db.execute(sql`update dsar_app_calls set status = 'failed' where app = 'disc'`);
+    expect((await admin(svc.url, "POST", `/v1/dsar/${body.id}/close`)).status).toBe(409);
+
+    await svc.db.execute(sql`update dsar_app_calls set status = 'done', next_attempt_at = now() where app = 'disc'`);
+    expect((await admin(svc.url, "POST", `/v1/dsar/${body.id}/close`)).body).toEqual({ id: body.id, status: "closed" });
+    expect((await admin(svc.url, "POST", `/v1/dsar/${body.id}/close`)).status).toBe(200);
   });
 
   it.each([

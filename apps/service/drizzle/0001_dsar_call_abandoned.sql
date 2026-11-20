@@ -1,0 +1,2 @@
+ALTER TABLE "dsar_app_calls" DROP CONSTRAINT "dsar_app_calls_status_check";--> statement-breakpoint
+ALTER TABLE "dsar_app_calls" ADD CONSTRAINT "dsar_app_calls_status_check" CHECK ("dsar_app_calls"."status" in ('pending', 'done', 'failed', 'abandoned'));
