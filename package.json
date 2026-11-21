@@ -8,6 +8,7 @@
   "scripts": {
     "build": "pnpm -r build",
     "typecheck": "pnpm --filter @dili-group/privacy build && pnpm -r typecheck",
-    "test": "pnpm --filter @dili-group/privacy build && pnpm -r test"
+    "test": "pnpm --filter @dili-group/privacy build && pnpm -r test",
+    "ci:local": "bash scripts/ci-local.sh"
   }
 }

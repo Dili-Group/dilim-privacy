@@ -205,14 +205,20 @@ cd packages/privacy-py && uv sync && uv run pytest -q
 ```
 
 The JS package is the reference. Change behaviour there first, regenerate the vectors, then make the
-Python port match them (CI fails if the vectors are stale or the port diverges).
+Python port match them (the gate fails if the vectors are stale or the port diverges).
+
+The gate runs locally, not on GitHub: commit, then `scripts/ci-local.sh` (or `pnpm ci:local`) runs typecheck/test/build for
+the package and service, the drizzle and vector freshness checks and the Python tests, pushes the branch and posts the
+`local-ci` commit status. The service tests need `TEST_DATABASE_URL` (a local Postgres); without it the script fails
+unless `CI_LOCAL_SKIP_DB=1`. `ci.yml` stays as a manual `workflow_dispatch` run. When work is done, open a PR
+`dev → prod` if none is open (`gh pr create --base prod --head dev`); merge it only when releasing.
 
 ## Release
 
 Work happens on `dev`; `prod` only receives releases.
 
 1. Bump `version` in `packages/privacy-js/package.json` on `dev`.
-2. Merge `dev` into `prod`.
+2. Merge the `dev → prod` PR (gate already ran locally via `scripts/ci-local.sh`).
 3. Tag the `prod` commit `privacy-js-v<version>` and push the tag. `.github/workflows/publish-js.yml` checks the
    tag is on `prod` and matches the version, runs the gate and publishes with the workflow's `GITHUB_TOKEN`.
 4. Python: bump `version` in `packages/privacy-py/pyproject.toml` in the same release and tag the same `prod`
