@@ -209,7 +209,8 @@ export class DsarWorker implements OnApplicationBootstrap, OnModuleDestroy {
         .from(dsarAppCalls)
         .where(eq(dsarAppCalls.requestId, call.requestId));
       const next = mergeStatus(calls.map((c) => c.status));
-      if (next === "pending") return "pending";
+      // `abandoned` only exists on closed requests, which returned above; it cannot be a request status here.
+      if (next === "pending" || next === "abandoned") return "pending";
       await tx.update(dsarRequests).set({ status: next }).where(eq(dsarRequests.id, call.requestId));
       return next;
     });

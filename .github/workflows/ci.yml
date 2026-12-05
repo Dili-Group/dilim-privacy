@@ -1,9 +1,8 @@
 name: ci
 
+# Manual only: the gate runs locally (scripts/ci-local.sh) and posts the `local-ci` commit status.
 on:
-  push:
-    branches: [dev, prod]
-  pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read

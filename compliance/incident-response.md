@@ -1,4 +1,4 @@
-> **BẢN NHÁP — chờ luật sư duyệt.** Chưa có giá trị pháp lý. Cập nhật: 2026-11-19.
+> **BẢN SOẠN SẴN — không qua luật sư** (chủ sở hữu quyết định 2026-11-20). Chưa có giá trị pháp lý cho tới khi ký. Điền các ô `[…]`, tự đối chiếu Công báo và xử lý các điểm `[CẦN XÁC NHẬN]` trước khi ký, nộp hoặc công bố. Bản Word/PDF: thư mục `export/` (README §6).
 
 # Quy trình xử lý sự cố, vi phạm dữ liệu cá nhân (issue #17)
 
@@ -13,11 +13,11 @@
 | Nội dung thông báo | (a) mô tả vi phạm: thời gian, địa điểm, hành vi, tổ chức/cá nhân, loại và số lượng dữ liệu; (b) thông tin liên hệ DPO; (c) hậu quả có thể xảy ra; (d) biện pháp xử lý, giảm thiểu | NĐ 356 Điều 28.1 |
 | Biểu mẫu, kênh | **Mẫu số 08**, gửi cơ quan chuyên trách hoặc qua Cổng thông tin quốc gia về bảo vệ DLCN | NĐ 356 Điều 28.2 |
 | Báo chủ thể | Bắt buộc trong 72 giờ khi sự cố liên quan **dữ liệu vị trí hoặc sinh trắc học** (DiLiM có: GPS, vector khuôn mặt chấm công); thông báo công khai nếu không báo riêng được; lưu hồ sơ sự cố **≥ 05 năm** | NĐ 356 Điều 29 |
-| Báo chủ thể (khác) | Luật không quy định chung cho dữ liệu sức khỏe; cơ quan xử phạt có thể buộc "thông báo, xin lỗi công khai" như biện pháp khắc phục. **Đề xuất: báo chủ thể** khi lộ sức khỏe, CCCD, ngân hàng. `[CẦN LUẬT SƯ XÁC NHẬN]` | NĐ 330 Điều 5.5 |
+| Báo chủ thể (khác) | Luật không quy định chung cho dữ liệu sức khỏe; cơ quan xử phạt có thể buộc "thông báo, xin lỗi công khai" như biện pháp khắc phục. **Đề xuất: báo chủ thể** khi lộ sức khỏe, CCCD, ngân hàng. `[CẦN XÁC NHẬN]` | NĐ 330 Điều 5.5 |
 | Chế tài | Không lập biên bản/bên xử lý không báo: 10–20 triệu; không báo A05: 20–40 triệu; **báo quá 72 giờ: 40–60 triệu**; không khoanh vùng, không phối hợp: 60–80 triệu | NĐ 330 Điều 54.1–4 |
 
 Địa chỉ tiếp nhận: Cục An ninh mạng và phòng, chống tội phạm sử dụng công nghệ cao (A05), Bộ Công an —
-`[CẦN LUẬT SƯ XÁC NHẬN]` địa chỉ, email, cổng điện tử hiện hành; kênh qua Công an tỉnh theo NĐ 392/2026.
+`[CẦN XÁC NHẬN]` địa chỉ, email, cổng điện tử hiện hành; kênh qua Công an tỉnh theo NĐ 392/2026.
 
 ## 1. Vai trò
 
@@ -28,7 +28,7 @@
 | Trưởng kỹ thuật — khoanh vùng, điều tra | `[HỌ TÊN]` | `[…]` | `[…]` |
 | Nhân sự (sự cố dữ liệu nhân viên) | `[HỌ TÊN]` | | |
 | CSKH (sự cố dữ liệu khách, trả lời khách) | `[HỌ TÊN]` | | |
-| Luật sư | `[VĂN PHÒNG — HỌ TÊN]` | | |
+| Tư vấn pháp lý bên ngoài (nếu có thuê) | `[VĂN PHÒNG — HỌ TÊN]` | | |
 | Nhà cung cấp | Cloudflare, DigitalOcean, Google, Anthropic… — kênh hỗ trợ/bảo mật ghi ở `processors-dpa.md` | | |
 
 Mọi nhân viên: phát hiện hoặc nghi ngờ sự cố ⇒ báo DPO **ngay** qua `[KÊNH: nhóm Zalo/điện thoại khẩn]`, không
@@ -42,12 +42,12 @@ tự xóa dấu vết, không trao đổi với bên ngoài.
 | 2. Khoanh vùng | Thu hồi quyền/khóa API, xoay secret trong Doppler, chặn URL công khai, cách ly máy, tạm tắt tính năng; giữ log, ảnh chụp bằng chứng | Trưởng kỹ thuật | ≤ T0 + 4 h |
 | 3. Đánh giá | Loại dữ liệu (có D3? vị trí/sinh trắc?), số chủ thể, số bản ghi, app, bên nhận, nguyên nhân, dữ liệu đã bị dùng chưa, có thuộc Luật Điều 23.1 không | DPO + kỹ thuật | ≤ T0 + 24 h |
 | 4. Quyết định thông báo | Thuộc Điều 23.1 hoặc chưa chắc ⇒ **thông báo** (nghi ngờ thì báo). Lập biên bản xác nhận vi phạm (Luật Điều 23.2) | Người quyết định | ≤ T0 + 36 h |
-| 5. Thông báo A05 | Gửi Mẫu số 08 (§3) — có thể gửi thông tin ban đầu và bổ sung sau `[CẦN LUẬT SƯ XÁC NHẬN]` | DPO | **≤ T0 + 72 h** |
+| 5. Thông báo A05 | Gửi Mẫu số 08 (§3) — có thể gửi thông tin ban đầu và bổ sung sau `[CẦN XÁC NHẬN]` | DPO | **≤ T0 + 72 h** |
 | 6. Thông báo chủ thể | Bắt buộc với vị trí/sinh trắc học (≤ 72 h); đề xuất với sức khỏe, CCCD, ngân hàng; kênh: Zalo OA/SMS/email/thông báo công khai | CSKH/Nhân sự | ≤ T0 + 72 h |
 | 7. Khắc phục | Sửa nguyên nhân gốc; yêu cầu bên nhận xóa; đổi mật khẩu/khóa; bổ sung kiểm soát; cập nhật DPIA nếu thay đổi xử lý | Kỹ thuật | Theo kế hoạch |
 | 8. Lưu hồ sơ, rút kinh nghiệm | Đóng bản ghi nhật ký, đính kèm biên bản, thông báo đã gửi, phản hồi A05; họp rút kinh nghiệm trong 14 ngày; lưu **≥ 05 năm** (R22) | DPO | ≤ T0 + 30 ngày |
 
-Bên xử lý (nhà cung cấp) báo sự cố cho DiLiM ⇒ T0 là lúc DiLiM nhận thông báo `[CẦN LUẬT SƯ XÁC NHẬN]`.
+Bên xử lý (nhà cung cấp) báo sự cố cho DiLiM ⇒ T0 là lúc DiLiM nhận thông báo `[CẦN XÁC NHẬN]`.
 
 ## 3. Mẫu nội dung thông báo (chuyển vào Mẫu số 08 khi gửi)
 
@@ -55,7 +55,7 @@ Bên xử lý (nhà cung cấp) báo sự cố cho DiLiM ⇒ T0 là lúc DiLiM n
 THÔNG BÁO VI PHẠM QUY ĐỊNH BẢO VỆ DỮ LIỆU CÁ NHÂN
 Kính gửi: Cục An ninh mạng và phòng, chống tội phạm sử dụng công nghệ cao – Bộ Công an
 
-1. Bên kiểm soát: [TÊN CÔNG TY], MST […], địa chỉ […], người đại diện […].
+1. Bên kiểm soát: Công ty cổ phần DiLi Supplement, MST 0317563019, địa chỉ 50 đường số T21, Khu The Manhattan Glory — Dự án Khu dân cư và công viên Phước Thiện, Phường Long Bình, Thành phố Thủ Đức, Thành phố Hồ Chí Minh, Việt Nam, người đại diện: bà Đặng Thị Trà My, Giám đốc.
 2. Đầu mối bảo vệ dữ liệu cá nhân: [HỌ TÊN], [CHỨC VỤ], [EMAIL], [SĐT].
 3. Mô tả vi phạm:
    - Thời điểm xảy ra (ước tính): […]; thời điểm phát hiện: [ngày giờ];
@@ -67,11 +67,11 @@ Kính gửi: Cục An ninh mạng và phòng, chống tội phạm sử dụng c
 4. Hậu quả có thể xảy ra: [lừa đảo, mạo danh, ảnh hưởng danh dự, phân biệt đối xử …].
 5. Biện pháp đã và sẽ thực hiện: [khoanh vùng …; thông báo chủ thể …; khắc phục …; thời hạn …].
 6. Tài liệu kèm theo: biên bản xác nhận vi phạm; [log, ảnh chụp …].
-                                    [NGƯỜI ĐẠI DIỆN] (ký, đóng dấu), [ngày giờ gửi]
+                                    GIÁM ĐỐC Đặng Thị Trà My (ký, đóng dấu), [ngày giờ gửi]
 ```
 
 Mẫu báo chủ thể (ngắn, tiếng Việt dễ hiểu): việc gì xảy ra, khi nào, dữ liệu nào của Anh/Chị, DiLiM đã làm gì,
-Anh/Chị nên làm gì (vd. cảnh giác cuộc gọi giả mạo, không cung cấp OTP), đầu mối hỏi đáp `[EMAIL/SĐT]`.
+Anh/Chị nên làm gì (vd. cảnh giác cuộc gọi giả mạo, không cung cấp OTP), đầu mối hỏi đáp `[EMAIL]`, điện thoại 0967 752 941.
 
 ## 4. Nhật ký sự cố
 
@@ -107,7 +107,7 @@ của ~1.500 khách. (Tình huống bám khoảng trống thật: `healthDocUrl`
 | T0 + 0:30 | DPO mở `INC-…`, ghi T0; gọi trưởng kỹ thuật | DPO | Bản ghi nhật ký |
 | T0 + 2 h | Tắt truy cập công khai bucket; đổi link sang URL ký; kiểm tra log truy cập R2 (ai đã tải, từ khi nào) | Kỹ thuật | Không còn truy cập công khai |
 | T0 + 12 h | Đếm: số tệp, số khách, thời gian bị lộ, có bị công cụ tìm kiếm lập chỉ mục không; danh sách khách bị ảnh hưởng | Kỹ thuật + DPO | Số liệu cho §3 |
-| T0 + 24 h (T7 17:00) | Đánh giá: dữ liệu sức khỏe (nhạy cảm), có thể xâm phạm danh dự ⇒ thuộc Điều 23.1. Gọi luật sư | DPO | Đề xuất thông báo |
+| T0 + 24 h (T7 17:00) | Đánh giá: dữ liệu sức khỏe (nhạy cảm), có thể xâm phạm danh dự ⇒ thuộc Điều 23.1. Hỏi tư vấn pháp lý nếu có thuê | DPO | Đề xuất thông báo |
 | T0 + 30 h | Người quyết định duyệt; lập biên bản xác nhận vi phạm | Ban giám đốc | Biên bản ký |
 | T0 + 48 h (CN 17:00) | Hoàn thiện Mẫu 08; soạn tin báo khách; yêu cầu nhà nghiên cứu xóa tệp đã tải | DPO, CSKH | Bản thông báo |
 | T0 + 60 h (T2 05:00) | Gửi Mẫu 08 qua kênh A05 (cổng điện tử/email) — kiểm tra kênh làm việc được ngoài giờ | DPO | Có xác nhận gửi |
@@ -116,4 +116,4 @@ của ~1.500 khách. (Tình huống bám khoảng trống thật: `healthDocUrl`
 | T0 + 14 ngày | Họp rút kinh nghiệm; cập nhật DPIA §7 R1, nhật ký đóng | DPO | Biên bản họp |
 
 Câu hỏi đánh giá sau diễn tập: T0 có ghi đúng không? Ai không liên lạc được ngoài giờ? Kênh gửi A05 có hoạt
-động cuối tuần không? Mất bao lâu để đếm số khách bị ảnh hưởng? Mẫu thông báo có cần luật sư sửa không?
+động cuối tuần không? Mất bao lâu để đếm số khách bị ảnh hưởng? Mẫu thông báo có cần sửa không?

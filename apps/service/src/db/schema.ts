@@ -43,7 +43,7 @@ export const seenSignatures = pgTable(
 
 export const DSAR_TYPES = ["lookup", "export", "erase"] as const;
 export const DSAR_STATUSES = ["pending", "done", "failed", "closed"] as const;
-export const CALL_STATUSES = ["pending", "done", "failed"] as const;
+export const CALL_STATUSES = ["pending", "done", "failed", "abandoned"] as const;
 
 export const dsarRequests = pgTable(
   "dsar_requests",
@@ -91,7 +91,7 @@ export const dsarAppCalls = pgTable(
   (t) => [
     uniqueIndex("dsar_app_calls_request_app_url_idx").on(t.requestId, t.app, t.baseUrl),
     index("dsar_app_calls_due_idx").on(t.nextAttemptAt).where(sql`${t.status} = 'pending'`),
-    check("dsar_app_calls_status_check", sql`${t.status} in ('pending', 'done', 'failed')`),
+    check("dsar_app_calls_status_check", sql`${t.status} in ('pending', 'done', 'failed', 'abandoned')`),
   ],
 );
 

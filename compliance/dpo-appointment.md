@@ -1,4 +1,4 @@
-> **BẢN NHÁP — chờ luật sư duyệt.** Chưa có giá trị pháp lý. Cập nhật: 2026-11-19.
+> **BẢN SOẠN SẴN — không qua luật sư** (chủ sở hữu quyết định 2026-11-20). Chưa có giá trị pháp lý cho tới khi ký. Điền các ô `[…]`, tự đối chiếu Công báo và xử lý các điểm `[CẦN XÁC NHẬN]` trước khi ký, nộp hoặc công bố. Bản Word/PDF: thư mục `export/` (README §6).
 
 # Chỉ định bộ phận, nhân sự bảo vệ dữ liệu cá nhân (issue #16)
 
@@ -19,7 +19,7 @@ thuê tổ chức, cá nhân cung cấp dịch vụ (Luật 91/2025 Điều 33.2
 
 | Câu hỏi | Trả lời | Căn cứ |
 |---|---|---|
-| DiLiM là doanh nghiệp nhỏ/siêu nhỏ/khởi nghiệp? | `[CHỦ SỞ HỮU]` số lao động BHXH, doanh thu, nguồn vốn — tiêu chí theo NĐ 80/2021/NĐ-CP `[CẦN LUẬT SƯ XÁC NHẬN]` | |
+| DiLiM là doanh nghiệp nhỏ/siêu nhỏ/khởi nghiệp? | `[CHỦ SỞ HỮU]` số lao động BHXH, doanh thu, nguồn vốn — tiêu chí theo NĐ 80/2021/NĐ-CP `[CẦN XÁC NHẬN]` | |
 | DiLiM có trực tiếp xử lý dữ liệu nhạy cảm? | **Có**: tình trạng sức khỏe khách (CRM, linh-ai-os, phản hồi), sinh trắc học khuôn mặt và vị trí GPS của nhân viên (Office), ảnh CCCD đại lý (mini-apps) | NĐ 356 Điều 4.1(d), (đ), (h), (i); `sensitive-data-inventory.md` |
 | Kết luận | **Dù có là doanh nghiệp nhỏ, DiLiM vẫn phải chỉ định DPO** (và lập DPIA) vì trực tiếp xử lý dữ liệu nhạy cảm | Luật Điều 38.2–3 |
 
@@ -35,25 +35,25 @@ thỏa thuận bảo mật, không đào tạo: cảnh cáo hoặc 10–20 tri�
 | C. Thuê tổ chức dịch vụ | ≥ 03 nhân sự đủ điều kiện, có hồ sơ năng lực | NĐ 356 Điều 16 |
 | Kết hợp A + B/C | Được phép | NĐ 356 Điều 16.4 |
 
-`[CẦN LUẬT SƯ XÁC NHẬN]` nhân sự kiêm nhiệm (vd. trưởng IT hoặc pháp chế) có đáp ứng; chứng nhận "được đào tạo"
+`[CẦN XÁC NHẬN]` nhân sự kiêm nhiệm (vd. trưởng IT hoặc pháp chế) có đáp ứng; chứng nhận "được đào tạo"
 cần do đơn vị nào cấp.
 
 ## 3. Mẫu quyết định chỉ định
 
 ```text
-[TÊN CÔNG TY]                                   CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM
-Số: …/QĐ-[…]                                         Độc lập – Tự do – Hạnh phúc
-                                                    […], ngày … tháng … năm …
+CÔNG TY CỔ PHẦN DILI SUPPLEMENT                 CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM
+Số: …/QĐ-DILI                                        Độc lập – Tự do – Hạnh phúc
+                                                    TP. Hồ Chí Minh, ngày … tháng … năm …
 
                                QUYẾT ĐỊNH
      Về việc chỉ định bộ phận, nhân sự bảo vệ dữ liệu cá nhân
 
-                         [CHỨC DANH NGƯỜI ĐẠI DIỆN] [TÊN CÔNG TY]
+                         GIÁM ĐỐC CÔNG TY CỔ PHẦN DILI SUPPLEMENT
 
 Căn cứ Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15;
 Căn cứ Nghị định số 356/2025/NĐ-CP quy định chi tiết một số điều và biện pháp thi hành Luật Bảo vệ dữ liệu
-cá nhân [`[CẦN LUẬT SƯ XÁC NHẬN]` tên đầy đủ của Nghị định]; Nghị định số 392/2026/NĐ-CP;
-Căn cứ Điều lệ [TÊN CÔNG TY];
+cá nhân [`[CẦN XÁC NHẬN]` tên đầy đủ của Nghị định]; Nghị định số 392/2026/NĐ-CP;
+Căn cứ Điều lệ Công ty cổ phần DiLi Supplement;
 Xét năng lực, kinh nghiệm của nhân sự được chỉ định,
 
                                 QUYẾT ĐỊNH:
@@ -63,7 +63,8 @@ Xét năng lực, kinh nghiệm của nhân sự được chỉ định,
      lĩnh vực … ].
   2. Bộ phận bảo vệ dữ liệu cá nhân gồm: [HỌ TÊN — vai trò: kỹ thuật], [HỌ TÊN — vai trò: nhân sự],
      [HỌ TÊN — vai trò: chăm sóc khách hàng].
-  3. Đầu mối liên hệ công bố: email [privacy@…], điện thoại [ … ], địa chỉ [ … ].
+  3. Đầu mối liên hệ công bố: email [privacy@…], điện thoại 0967 752 941, địa chỉ
+     50 đường số T21, Khu The Manhattan Glory — Dự án Khu dân cư và công viên Phước Thiện, Phường Long Bình, Thành phố Thủ Đức, Thành phố Hồ Chí Minh, Việt Nam.
 
 Điều 2. Nhiệm vụ (theo Điều 14 Nghị định 356/2025/NĐ-CP):
   a) Xây dựng, cập nhật chính sách, quy trình, biểu mẫu bảo vệ dữ liệu cá nhân;
@@ -88,8 +89,8 @@ liệu cá nhân trong [ … ] ngày kể từ ngày ký.
 Điều 5. Quyết định có hiệu lực từ ngày ký. [Các bộ phận liên quan] và người có tên tại Điều 1 chịu trách
 nhiệm thi hành.
 
-Nơi nhận:                                        [CHỨC DANH NGƯỜI ĐẠI DIỆN]
-- Như Điều 5;                                     (ký, ghi rõ họ tên, đóng dấu)
+Nơi nhận:                                        GIÁM ĐỐC
+- Như Điều 5;                                     (ký, đóng dấu) Đặng Thị Trà My
 - Lưu: VT, hồ sơ tuân thủ.
 ```
 
