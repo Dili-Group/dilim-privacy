@@ -217,6 +217,10 @@ unless `CI_LOCAL_SKIP_DB=1`. `ci.yml` stays as a manual `workflow_dispatch` run.
 
 Work happens on `dev`; `prod` only receives releases.
 
+`prod` is protected by a ruleset (since 07/12/2026): changes only through a pull request, the `local-ci` status
+(posted by `scripts/ci-local.sh` on the PR head) is required, no force-push, no deletion. Tags `privacy-*` can
+only be created, moved or deleted by repository admins.
+
 1. Bump `version` in `packages/privacy-js/package.json` on `dev`.
 2. Merge the `dev → prod` PR (gate already ran locally via `scripts/ci-local.sh`).
 3. Tag the `prod` commit `privacy-js-v<version>` and push the tag. `.github/workflows/publish-js.yml` checks the
