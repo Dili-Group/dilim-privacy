@@ -58,7 +58,10 @@ export function redactCore(
   if (text === "") return { result: { text: "", redactions: 0, kinds: [] }, spans: [], view: "" };
 
   const view = extractionView(text);
-  let work = view.text;
+  // #6: "BİDV", "vİb" (İ U+0130 / ı U+0131) must read as bank codes. JS `iu` folds case simply, so "İ" ≠ "i"; fold
+  // both on the working copy only — one UTF-16 unit each, so every offset stays an extraction offset and the output,
+  // rebuilt from the original text, keeps the characters as typed.
+  let work = view.text.replace(/\u0130/g, "I").replace(/\u0131/g, "i");
   const spans: Span[] = [];
   const kinds = new Set<PiiKind>();
 

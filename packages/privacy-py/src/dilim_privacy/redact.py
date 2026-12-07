@@ -76,7 +76,9 @@ def redact_core(text: object, render: SpanRenderer = _default_render) -> RedactC
         return RedactCoreResult(PiiRedactionResult("", 0, []), [], "")
 
     view = extraction_view(text)
-    work = view.text
+    # #6: "BİDV", "vİb" (İ U+0130 / ı U+0131) read as bank codes, same as JS. Folded on the working copy only —
+    # one code point each, so offsets are unchanged and the output keeps the characters as typed.
+    work = view.text.replace("\u0130", "I").replace("\u0131", "i")
     spans: list[Span] = []
     kinds: set[PiiKind] = set()
 
