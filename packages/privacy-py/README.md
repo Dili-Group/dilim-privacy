@@ -12,9 +12,9 @@ regenerate the vectors, then update this port until they pass again.
 ## Install
 
 ```bash
-uv add "dilim-privacy @ git+https://github.com/Dili-Group/dilim-privacy@privacy-py-v0.2.1#subdirectory=packages/privacy-py"
+uv add "dilim-privacy @ git+https://github.com/Dili-Group/dilim-privacy@privacy-py-v0.2.2#subdirectory=packages/privacy-py"
 # or, without uv:
-pip install "dilim-privacy @ git+https://github.com/Dili-Group/dilim-privacy@privacy-py-v0.2.1#subdirectory=packages/privacy-py"
+pip install "dilim-privacy @ git+https://github.com/Dili-Group/dilim-privacy@privacy-py-v0.2.2#subdirectory=packages/privacy-py"
 ```
 
 The repository is private, so the install needs a GitHub token with read access to it (a fine-grained token
@@ -28,7 +28,7 @@ RUN --mount=type=secret,id=gh_token \
     GIT_CONFIG_COUNT=1 \
     GIT_CONFIG_KEY_0="url.https://x-access-token:$(cat /run/secrets/gh_token)@github.com/.insteadOf" \
     GIT_CONFIG_VALUE_0="https://github.com/" \
-    pip install "dilim-privacy @ git+https://github.com/Dili-Group/dilim-privacy@privacy-py-v0.2.1#subdirectory=packages/privacy-py"
+    pip install "dilim-privacy @ git+https://github.com/Dili-Group/dilim-privacy@privacy-py-v0.2.2#subdirectory=packages/privacy-py"
 ```
 
 Build with `docker build --secret id=gh_token,env=GH_TOKEN .`. Never bake the token into an image layer.
