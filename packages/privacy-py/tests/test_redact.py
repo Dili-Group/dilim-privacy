@@ -56,13 +56,14 @@ def test_order_numbers_exempt_unless_bank_nearby() -> None:
     assert redact_pii("CK đơn 21510001234567 BIDV").kinds == ["bank-account"]
 
 
-def test_dotted_capital_i_does_not_match_i_like_js() -> None:
-    # JS `iu` uses simple case folding: "İ" (U+0130) is NOT "i". `regex` IGNORECASE alone would say it is.
-    # Expected values taken from the JS build.
+def test_dotted_i_bank_codes_count_as_bank_context() -> None:
+    # #6: "BİDV" / "vİb" (İ U+0130, ı U+0131) are bank codes too — the number next to them is a real account
+    # number, not an accounting code. Same results as the JS build.
     assert redact_pii("stk vib 12345678").text == "stk vib [đã ẩn: số tài khoản]"
-    assert redact_pii("stk vİb 12345678").redactions == 0
+    assert redact_pii("stk vİb 12345678").text == "stk vİb [đã ẩn: số tài khoản]"
     assert redact_pii("tài khoản 1121 1122 BIDV").redactions == 1
-    assert redact_pii("tài khoản 1121 1122 BİDV").redactions == 0
+    assert redact_pii("tài khoản 1121 1122 BİDV").redactions == 1
+    assert redact_pii("tài khoản 1121 1122 bıdv").redactions == 1
 
 
 def test_astral_characters_keep_offsets_consistent() -> None:

@@ -42189,6 +42189,340 @@
    "kinds": []
   },
   {
+   "input": "BİDV",
+   "known": [
+    {
+     "kind": "name",
+     "value": "Lan"
+    },
+    {
+     "kind": "name",
+     "value": "Hòa"
+    },
+    {
+     "kind": "other",
+     "value": "0912"
+    }
+   ],
+   "detect": {
+    "addresses": true
+   },
+   "text": "BİDV",
+   "tokens": {},
+   "redactions": 0,
+   "kinds": []
+  },
+  {
+   "input": "vİb",
+   "known": [
+    {
+     "kind": "name",
+     "value": "Tên"
+    },
+    {
+     "kind": "other",
+     "value": "CHỈ"
+    },
+    {
+     "kind": "other",
+     "value": "x.*y"
+    }
+   ],
+   "detect": {
+    "names": true,
+    "addresses": true
+   },
+   "text": "vİb",
+   "tokens": {},
+   "redactions": 0,
+   "kinds": []
+  },
+  {
+   "input": "mã kế toán",
+   "known": [
+    {
+     "kind": "name",
+     "value": null
+    },
+    {
+     "kind": "other",
+     "value": "a"
+    },
+    {
+     "kind": "address",
+     "value": "Đà Nẵng"
+    }
+   ],
+   "detect": {
+    "names": true
+   },
+   "text": "mã kế toán",
+   "tokens": {},
+   "redactions": 0,
+   "kinds": []
+  },
+  {
+   "input": "mã ngân hàng có chữ İ/ı",
+   "known": [],
+   "detect": {
+    "addresses": true
+   },
+   "text": "mã ngân hàng có chữ İ/ı",
+   "tokens": {},
+   "redactions": 0,
+   "kinds": []
+  },
+  {
+   "input": "che STK cạnh vİb giống như cạnh vib",
+   "known": [
+    {
+     "kind": "name",
+     "value": "Nguyễn Thị Hoà"
+    },
+    {
+     "kind": "address",
+     "value": "12 Lê Lợi, Đà Nẵng"
+    }
+   ],
+   "detect": {
+    "names": true,
+    "addresses": true
+   },
+   "text": "che STK cạnh vİb giống như cạnh vib",
+   "tokens": {},
+   "redactions": 0,
+   "kinds": []
+  },
+  {
+   "input": "stk vib 12345678",
+   "known": [
+    {
+     "kind": "name",
+     "value": "Lan"
+    },
+    {
+     "kind": "name",
+     "value": "Hòa"
+    },
+    {
+     "kind": "other",
+     "value": "0912"
+    }
+   ],
+   "detect": {
+    "names": true
+   },
+   "text": "stk vib [STK_1]",
+   "tokens": {
+    "[STK_1]": "12345678"
+   },
+   "redactions": 1,
+   "kinds": [
+    "bank-account"
+   ]
+  },
+  {
+   "input": "stk vib [đã ẩn: số tài khoản]",
+   "known": [
+    {
+     "kind": "name",
+     "value": "Tên"
+    },
+    {
+     "kind": "other",
+     "value": "CHỈ"
+    },
+    {
+     "kind": "other",
+     "value": "x.*y"
+    }
+   ],
+   "detect": {
+    "addresses": true
+   },
+   "text": "stk vib [đã ẩn: số tài khoản]",
+   "tokens": {},
+   "redactions": 0,
+   "kinds": []
+  },
+  {
+   "input": "stk vİb 12345678",
+   "known": [
+    {
+     "kind": "name",
+     "value": null
+    },
+    {
+     "kind": "other",
+     "value": "a"
+    },
+    {
+     "kind": "address",
+     "value": "Đà Nẵng"
+    }
+   ],
+   "detect": {
+    "names": true,
+    "addresses": true
+   },
+   "text": "stk vİb [STK_1]",
+   "tokens": {
+    "[STK_1]": "12345678"
+   },
+   "redactions": 1,
+   "kinds": [
+    "bank-account"
+   ]
+  },
+  {
+   "input": "stk vİb [đã ẩn: số tài khoản]",
+   "known": [],
+   "detect": {
+    "names": true
+   },
+   "text": "stk vİb [đã ẩn: số tài khoản]",
+   "tokens": {},
+   "redactions": 0,
+   "kinds": []
+  },
+  {
+   "input": "STK cạnh BİDV / bıdv không bị coi là mã kế toán",
+   "known": [
+    {
+     "kind": "name",
+     "value": "Nguyễn Thị Hoà"
+    },
+    {
+     "kind": "address",
+     "value": "12 Lê Lợi, Đà Nẵng"
+    }
+   ],
+   "detect": {
+    "addresses": true
+   },
+   "text": "STK cạnh BİDV / bıdv không bị coi là mã kế toán",
+   "tokens": {},
+   "redactions": 0,
+   "kinds": []
+  },
+  {
+   "input": "tài khoản 1121 1122 BIDV",
+   "known": [
+    {
+     "kind": "name",
+     "value": "Lan"
+    },
+    {
+     "kind": "name",
+     "value": "Hòa"
+    },
+    {
+     "kind": "other",
+     "value": "0912"
+    }
+   ],
+   "detect": {
+    "names": true,
+    "addresses": true
+   },
+   "text": "tài khoản [STK_1] BIDV",
+   "tokens": {
+    "[STK_1]": "1121 1122"
+   },
+   "redactions": 1,
+   "kinds": [
+    "bank-account"
+   ]
+  },
+  {
+   "input": "tài khoản 1121 1122 BİDV",
+   "known": [
+    {
+     "kind": "name",
+     "value": "Tên"
+    },
+    {
+     "kind": "other",
+     "value": "CHỈ"
+    },
+    {
+     "kind": "other",
+     "value": "x.*y"
+    }
+   ],
+   "detect": {
+    "names": true
+   },
+   "text": "tài khoản [STK_1] BİDV",
+   "tokens": {
+    "[STK_1]": "1121 1122"
+   },
+   "redactions": 1,
+   "kinds": [
+    "bank-account"
+   ]
+  },
+  {
+   "input": "tài khoản 1121 1122 bıdv",
+   "known": [
+    {
+     "kind": "name",
+     "value": null
+    },
+    {
+     "kind": "other",
+     "value": "a"
+    },
+    {
+     "kind": "address",
+     "value": "Đà Nẵng"
+    }
+   ],
+   "detect": {
+    "addresses": true
+   },
+   "text": "tài khoản [STK_1] bıdv",
+   "tokens": {
+    "[STK_1]": "1121 1122"
+   },
+   "redactions": 1,
+   "kinds": [
+    "bank-account"
+   ]
+  },
+  {
+   "input": "không có mã ngân hàng thì mã kế toán vẫn giữ nguyên",
+   "known": [],
+   "detect": {
+    "names": true,
+    "addresses": true
+   },
+   "text": "không có mã ngân hàng thì mã kế toán vẫn giữ nguyên",
+   "tokens": {},
+   "redactions": 0,
+   "kinds": []
+  },
+  {
+   "input": "tài khoản 1121 1122",
+   "known": [
+    {
+     "kind": "name",
+     "value": "Nguyễn Thị Hoà"
+    },
+    {
+     "kind": "address",
+     "value": "12 Lê Lợi, Đà Nẵng"
+    }
+   ],
+   "detect": {
+    "names": true
+   },
+   "text": "tài khoản 1121 1122",
+   "tokens": {},
+   "redactions": 0,
+   "kinds": []
+  },
+  {
    "input": "０９１２３４５６７８ 12A Chịphố Huế(028) 3823 4567",
    "known": [
     {

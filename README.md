@@ -6,8 +6,8 @@ Nghị định 356/2025/NĐ-CP, sanctions in Nghị định 330/2026/NĐ-CP). Tr
 
 | Path | What | Status |
 |---|---|---|
-| `packages/privacy-js` | `@dili-group/privacy`: PII masking before AI calls (incl. opt-in free-text detection), request signing, consent client, privacy API types, phone normalisation, data classes | v0.2.1 |
-| `packages/privacy-py` | `dilim-privacy` (Python ≥ 3.12): same API in snake_case, for dilim-linh-ai-os | v0.2.1 |
+| `packages/privacy-js` | `@dili-group/privacy`: PII masking before AI calls (incl. opt-in free-text detection), request signing, consent client, privacy API types, phone normalisation, data classes | v0.2.2 |
+| `packages/privacy-py` | `dilim-privacy` (Python ≥ 3.12): same API in snake_case, for dilim-linh-ai-os | v0.2.2 |
 | `spec/` | `privacy-api.md` (the contract between apps and the privacy service); `test-vectors.json` generated from the JS build, every port must match it byte for byte; `detect-corpus.json` (synthetic corpus for detection) | |
 | `apps/service` | `@dili-group/privacy-service`: consent ledger + data-subject requests (lookup/export/erase) across apps — NestJS, Drizzle, Postgres | v0.1.0, not deployed (#2) |
 
@@ -216,6 +216,10 @@ unless `CI_LOCAL_SKIP_DB=1`. `ci.yml` stays as a manual `workflow_dispatch` run.
 ## Release
 
 Work happens on `dev`; `prod` only receives releases.
+
+`prod` is protected by a ruleset (since 07/12/2026): changes only through a pull request, the `local-ci` status
+(posted by `scripts/ci-local.sh` on the PR head) is required, no force-push, no deletion. Tags `privacy-*` can
+only be created, moved or deleted by repository admins.
 
 1. Bump `version` in `packages/privacy-js/package.json` on `dev`.
 2. Merge the `dev → prod` PR (gate already ran locally via `scripts/ci-local.sh`).
