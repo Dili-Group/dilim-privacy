@@ -147,6 +147,7 @@ Khả năng (K) và mức độ ảnh hưởng (Ả): 1 thấp – 3 cao. Mức 
 | R9 | Không đáp ứng yêu cầu chủ thể đúng hạn (02 ngày làm việc, 10/15/20 ngày) | Tất cả | 3 | 1 | 3 | Dịch vụ DSAR (spec §6), hạn `due_at` | `[…]` |
 | R10 | Dữ liệu đã xóa vẫn còn ở bản sao (Sheets, email, Drive, `ho_so_da_xoa`, backup) | Tất cả | 3 | 2 | 6 | Kiểm kê bản sao; xóa theo cùng hạn; backup xoay vòng | `[…]` |
 | R11 | Nhân viên tiếp xúc dữ liệu thiếu hiểu biết, chia sẻ qua kênh cá nhân | Tất cả | 2 | 2 | 4 | Đào tạo (`dpo-appointment.md` §4), cam kết bảo mật | `[…]` |
+| R12 | Tin nhắn Zalo 1-1 của khách với tài khoản Zalo công ty (lưu ở CRM từ 09/12/2026, ADR A139) bị xem ngoài phạm vi hoặc giữ quá hạn | Khách | 2 | 2 | 4 | Chỉ tài khoản SIM công ty + nhân viên đã ký quy chế `2026-12-09`; ba lớp tắt (env CRM, env + quyền app Platform); leader chỉ thấy đội mình; `@AuditView` khi xem hội thoại người khác; ghi người bấm gửi; AI chỉ gợi ý, che PII trước khi gửi AI; xoá / ẩn danh sau 24 tháng (R03); thông báo khách `privacy-notice.md` A.3a | `[…]` |
 
 ## 8. Phụ lục cần đính kèm khi nộp
 
