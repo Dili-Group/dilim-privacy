@@ -3,7 +3,7 @@
 # Chính sách quyền riêng tư (thông báo xử lý dữ liệu cá nhân) (issue #19)
 
 ```yaml
-notice_version: 2026-11-19
+notice_version: 2026-12-09
 status: draft
 ```
 
@@ -41,7 +41,7 @@ Anh/Chị mua hàng, nhắn tin, điền biểu mẫu hoặc dùng các ứng d�
 |---|---|
 | Thông tin liên hệ | Họ tên, số điện thoại, email, địa chỉ giao hàng, tài khoản Zalo/Facebook |
 | Thông tin mua hàng | Đơn hàng, sản phẩm, thanh toán, lịch sử chăm sóc, phản hồi, ảnh Anh/Chị gửi |
-| Nội dung trao đổi | Tin nhắn, câu hỏi, ghi chú cuộc gọi hoặc buổi tư vấn (có ghi âm nếu Anh/Chị đồng ý) |
+| Nội dung trao đổi | Tin nhắn, câu hỏi, ghi chú cuộc gọi hoặc buổi tư vấn (có ghi âm nếu Anh/Chị đồng ý); tin nhắn Zalo 1-1 giữa Anh/Chị và tài khoản Zalo công ty của nhân viên DiLiM (xem mục 3a) |
 | Thông tin cá nhân khác | Ngày sinh, giới tính, kết quả bài trắc nghiệm tính cách (DISC) nếu Anh/Chị làm |
 | **Dữ liệu sức khỏe — dữ liệu cá nhân nhạy cảm** | Tình trạng sức khỏe, câu hỏi về sức khỏe, tài liệu Anh/Chị tự gửi. Chỉ thu thập khi Anh/Chị đồng ý riêng |
 | Dữ liệu kỹ thuật | Thiết bị, địa chỉ IP (lưu dạng mã hóa một chiều ở một số biểu mẫu), nhật ký đăng nhập |
@@ -60,6 +60,16 @@ Mỗi mục đích dưới đây là một lựa chọn riêng; Anh/Chị có th
 | Tiếp thị (`marketing`) | Gửi thông tin khuyến mãi; đo hiệu quả và hiển thị quảng cáo trên mạng xã hội | Có — Anh/Chị có thể ngừng nhận bất cứ lúc nào |
 
 Chúng tôi không bán dữ liệu cá nhân.
+
+#### 3a. Tin nhắn Zalo với nhân viên DiLiM
+
+Nhân viên DiLiM nhắn Anh/Chị bằng **tài khoản Zalo của công ty** (chạy trên SIM công ty, không phải số cá nhân
+của nhân viên). Từ ngày công ty bật cho từng tài khoản, tin nhắn trong cuộc trò chuyện riêng (1-1) giữa Anh/Chị và
+tài khoản đó — cả tin Anh/Chị gửi và tin nhân viên gửi — được lưu vào hệ thống chăm sóc khách hàng (CRM) của DiLiM
+để: trưởng nhóm và quản trị viên theo dõi chất lượng tư vấn, người thay thế tiếp tục chăm sóc khi nhân viên phụ
+trách vắng mặt, và AI gợi ý câu trả lời cho nhân viên. AI **không tự gửi** tin cho Anh/Chị — mọi tin đều do một
+nhân viên bấm gửi, và hệ thống ghi rõ ai gửi. Trò chuyện nhóm không được lưu; tin trước ngày bật không được lấy.
+Tệp, ảnh Anh/Chị gửi qua Zalo chỉ được ghi nhận tên và loại tệp, không tải về. Thời hạn lưu: mục 6.
 
 ### 4. Về trí tuệ nhân tạo
 
@@ -100,6 +110,7 @@ Chúng tôi chỉ lưu trong thời gian cần cho mục đích, sau đó xóa h
 | Hồ sơ khách hàng | 24 tháng kể từ lần tương tác cuối |
 | Dữ liệu sức khỏe | 12 tháng kể từ lần tương tác cuối, hoặc ngay khi Anh/Chị rút đồng ý |
 | Tin nhắn, câu hỏi gửi AI | 90 ngày đến 24 tháng tùy loại |
+| Tin nhắn Zalo với tài khoản Zalo công ty của nhân viên (mục 3a) | 24 tháng kể từ lần tương tác cuối |
 | Hóa đơn, chứng từ kế toán | Ít nhất 10 năm theo Luật Kế toán |
 | Bản sao lưu | Xoay vòng 35 ngày |
 
